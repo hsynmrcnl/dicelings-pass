@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dicelings — Prototip 1</title>
+<style>
+  :root{--bg:#111318;--panel:#1a1e27;--line:#2c3342;--txt:#e6e8ee;--dim:#8b93a7;--acc:#ffcc4d;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  h1,h2,h3{margin:.2em 0 .4em}
+  h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+  button{background:#2a3142;color:var(--txt);border:1px solid #3a4359;border-radius:6px;padding:6px 10px;cursor:pointer;font:inherit}
+  button:hover{border-color:var(--acc)}
+  button.primary{background:#3d4a1e;border-color:#7a9a2e;font-weight:600}
+  button:disabled{opacity:.4;cursor:default}
+  .screen{display:none;padding:14px;max-width:1280px;margin:0 auto}
+  .screen.on{display:block}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+  .dim{color:var(--dim)}
+  .chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;margin:2px;border-radius:12px;border:1px solid #3a4359;background:#232a38;cursor:pointer;font-size:12px}
+  .chip.sel{outline:2px solid var(--acc)}
+  .el-ates{border-color:#ff7a3c}.el-buz{border-color:#6cc8ff}.el-kutsal{border-color:#ffe066}.el-karanlik{border-color:#b07cff}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .hero{width:300px}
+  .hero.selhero{outline:2px solid var(--acc)}
+  .hero .hd{display:flex;justify-content:space-between;cursor:pointer}
+  .faces{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}
+  .face{min-height:52px;border:1px dashed #3a4359;border-radius:7px;padding:4px 5px;cursor:pointer;font-size:12px;background:#151922;position:relative}
+  .face .n{position:absolute;top:2px;right:5px;color:var(--dim);font-weight:700}
+  .face.filled{border-style:solid}
+  .face.sel{outline:2px solid var(--acc)}
+  .pct{font-weight:700}
+  .pct.p200{color:#7dff7d}.pct.p150{color:#c8ff7d}.pct.p100{color:#ddd}.pct.p50{color:#ff7d7d}
+  .grid3{display:grid;grid-template-columns:repeat(3,54px);gap:4px}
+  .cell{width:54px;height:40px;border:1px solid #3a4359;border-radius:6px;background:#151922;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .map span{padding:3px 8px;margin-right:4px;border-radius:5px;background:#232a38;font-size:12px}
+  .map span.cur{background:#5a4a12;color:#fff}
+  .map span.done{opacity:.45}
+  #battle .wrap{display:flex;gap:12px;align-items:flex-start}
+  canvas{background:#0d0f14;border:1px solid var(--line);border-radius:10px;max-width:100%}
+  #hud{width:280px;font-size:12px}
+  #hud table{width:100%;border-collapse:collapse}
+  #hud td{padding:2px 4px;border-bottom:1px solid #222838}
+  .rel-dost{color:#7dff7d}.rel-dusman{color:#ff7d7d}.rel-notr{color:var(--dim)}
+  table.sum{border-collapse:collapse;font-size:12px}
+  table.sum td,table.sum th{border:1px solid #2c3342;padding:4px 7px;text-align:right}
+  table.sum th:first-child,table.sum td:first-child{text-align:left}
+  textarea{width:100%;height:150px;background:#0d0f14;color:var(--txt);border:1px solid var(--line);border-radius:6px;font:12px monospace}
+  .opt{width:260px;cursor:pointer}
+  .opt:hover{border-color:var(--acc)}
+  .legend span{margin-right:10px}
+</style>
+</head>
+<body>
+
+<!-- BAŞLANGIÇ -->
+<div id="start" class="screen on">
+  <h1>Dicelings — Prototip 1</h1>
+  <p class="dim">Greybox. Takımına 3 ırk seç. Goblin bölgesi: 3 savaş, 1 elit, 1 kamp, 1 boss.</p>
+  <div id="raceChoices" class="row"></div>
+  <p><button id="startBtn" class="primary" disabled>Run'a başla</button> <span class="dim" id="seedLbl"></span></p>
+</div>
+
+<!-- HAZIRLIK -->
+<div id="prep" class="screen">
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <div class="map" id="mapBar"></div>
+    <div class="dim" id="prepInfo"></div>
+  </div>
+  <p class="dim" style="margin:6px 0 10px">Bir rün seç, sonra bir zar yüzüne tıkla. Yüze tıklamak rünü geri alır. Irk başlığına tıkla, sonra dizilişte bir kareye tıkla.</p>
+  <div class="row" style="align-items:flex-start">
+    <div id="team" class="row" style="flex:1"></div>
+    <div class="card" style="width:300px">
+      <h3>Envanter (rünler)</h3>
+      <div id="inv"></div>
+      <h3 style="margin-top:10px">Zar envanteri</h3>
+      <div id="diceInv" class="dim"></div>
+      <h3 style="margin-top:10px">Diziliş (arena merkezi)</h3>
+      <div id="grid" class="grid3"></div>
+      <h3 style="margin-top:10px">Takım ilişkileri</h3>
+      <div id="rels"></div>
+      <p style="margin-top:12px"><button id="fightBtn" class="primary">Savaşa başla</button></p>
+    </div>
+  </div>
+</div>
+
+<!-- SAVAŞ -->
+<div id="battle" class="screen">
+  <div class="wrap">
+    <canvas id="cv" width="960" height="560"></canvas>
+    <div id="hud" class="card">
+      <div class="row" style="gap:6px;margin-bottom:8px">
+        <button data-sp="1">1×</button><button data-sp="2">2×</button><button data-sp="4">4×</button>
+      </div>
+      <div id="hudBody"></div>
+      <div class="legend dim" style="margin-top:8px">
+        <div><span style="color:#5dff7a">━ Yankı</span><span style="color:#ffb347">━ Hırs/Rehavet</span><span style="color:#ff4d4d">━ Kavga</span></div>
+        <div>Zar yuvarlanır, düşünce etkisi çıkar. Zar rengi = çalışan yeteneğin elementi. Gri = boş yüz, sarı çerçeve = CD → Temel Vuruş, kırmızı ✕ = Kavga.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GANİMET / KAMP -->
+<div id="loot" class="screen">
+  <h2 id="lootTitle">Ganimet: birini seç</h2>
+  <div id="lootOpts" class="row"></div>
+  <div id="lootExtra" style="margin-top:10px"></div>
+</div>
+
+<!-- SON -->
+<div id="end" class="screen">
+  <h2 id="endTitle"></h2>
+  <div id="endSum"></div>
+  <h3 style="margin-top:14px">Rapor için kopyala</h3>
+  <textarea id="endTxt" readonly></textarea>
+  <p><button id="againBtn" class="primary">Tekrar oyna (yeni seed)</button></p>
+</div>
+
+<script>
+/* ================= AYARLAR (tek satırla retune) ================= */
+const CFG = {
+  ROLL_INTERVAL: 3.0,     // sn, normal zar
+  ROLL_ANIM: 0.45,        // sn, zarın yuvarlanma animasyonu (sonuç sonunda çıkar)
+  COMPARE_WINDOW: 3.0,    // son atışın kıyasa girdiği süre
+  BASIC_DMG: 4,           // CD'ye denk gelince Temel Vuruş
+  MELEE_RANGE: 30,
+  RANGED_RANGE: 170,
+  HERO_SPEED: 55, ENEMY_SPEED: 38,
+  HIRS: 0.5, REHAVET: -0.25, MOD_CAP: 1.0,
+  LANET_BONUS: 0.25,
+  YANIK_DPS: 3, YANIK_T: 4, DONMA_T: 1.5, LANET_T: 5, KUTSAMA_HPS: 3, KUTSAMA_T: 4,
+  ERIME_MULT: 2, ARINMA_DMG: 15, ARINMA_HEAL: 10,
+  FATIGUE_START: 60,      // Kader Saati
+  WAVE_WARN: 2.0, WAVE_GAP: 12,
+  CAMP_HEAL: 0.30, UPGRADE_BONUS: 0.5, REST_LOOT_HEAL: 0.20,
+  MAX_TEAM: 5,
+  START_RUNES_PER_HERO: 3,
+  ENEMY_HP_MULT: 1.0, ENEMY_DMG_MULT: 1.0,
+};
+
+/* ================= RNG (seed'li) ================= */
+let SEED = 0, rnd = Math.random;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+const R = () => rnd(), RI = n => Math.floor(R()*n), pick = a => a[RI(a.length)];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=RI(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ================= VERİ ================= */
+const EL = {
+  ates:{name:'Ateş',color:'#ff7a3c'}, buz:{name:'Buz',color:'#6cc8ff'},
+  kutsal:{name:'Kutsal',color:'#ffe066'}, karanlik:{name:'Karanlık',color:'#b07cff'},
+  yildirim:{name:'Yıldırım',color:'#9fd0ff'}, doga:{name:'Doğa',color:'#7fd17f'},
+};
+const RACES = {
+  elf:{name:'Elf',hp:75,role:'uzak',color:'#7fd17f',aff:{kutsal:2,yildirim:1.5,karanlik:0.5}},
+  cuce:{name:'Cüce',hp:140,role:'yakin',color:'#d09a5a',aff:{kutsal:2,ates:1.5,doga:0.5}},
+  ork:{name:'Ork',hp:140,role:'yakin',color:'#5aa04a',aff:{ates:2,karanlik:1.5,kutsal:0.5}},
+  olumsuz:{name:'Ölümsüz',hp:100,role:'yakin',color:'#a8b0c8',aff:{karanlik:2,buz:1.5,kutsal:0.5}},
+  goblin:{name:'Goblin',color:'#a6c93a',aff:{ates:2,doga:1.5,buz:0.5}},
+  haydut:{name:'Haydut',color:'#c06a6a',aff:{karanlik:2,doga:1.5,kutsal:0.5}},
+};
+const PLAYER_RACES = ['elf','cuce','ork','olumsuz'];
+const RING = ['elf','orman','kertenkele','korsan','haydut','goblin','ork','olumsuz','demon','slime','viking','cuce','golem'];
+function rel(a,b){ if(a===b) return 'dost'; const i=RING.indexOf(a), j=RING.indexOf(b); let d=Math.abs(i-j); d=Math.min(d,13-d); return d===1?'dost':d===6?'dusman':'notr'; }
+const REL_TR = {dost:'Dost',dusman:'Düşman',notr:'Nötr'};
+const aff = (race,el) => (RACES[race].aff[el] ?? 1);
+
+const RUNES = {
+  alev:{name:'Alev Püskürtme',el:'ates',dmg:8,cd:6,target:'cone',status:'yanik'},
+  atestopu:{name:'Ateş Topu',el:'ates',dmg:14,cd:5,target:'single',status:'yanik'},
+  buzoku:{name:'Buz Oku',el:'buz',dmg:14,cd:5,target:'single',status:'donma'},
+  kar:{name:'Kar Fırtınası',el:'buz',dmg:6,cd:8,target:'aoe',status:'donma'},
+  kutsalok:{name:'Kutsal Ok',el:'kutsal',dmg:10,cd:4,target:'single'},
+  isik:{name:'Kutsal Işık',el:'kutsal',heal:20,cd:6,target:'ally',status:'kutsama'},
+  pence:{name:'Gölge Pençesi',el:'karanlik',dmg:12,cd:5,target:'single',status:'lanet'},
+  ruh:{name:'Ruh Emme',el:'karanlik',dmg:8,cd:7,target:'aoe',status:'lanet',lifesteal:0.5},
+};
+const TARGET_TR = {single:'tek',cone:'koni',aoe:'alan',ally:'dost'};
+const DIE = { normal:{name:'Normal zar',interval:1,power:1}, demir:{name:'Demir Zar',interval:2,power:2} };
+
+const ENEMIES = {
+  goblin:{name:'Goblin',race:'goblin',hp:26,role:'uzak',r:10,dice:1,faces:['bomba','vurus','vurus','vurus',null,null]},
+  haydut:{name:'Haydut',race:'haydut',hp:34,role:'yakin',r:11,dice:1,faces:['vurus','vurus','vurus','hancer','sis',null]},
+  orkE:{name:'Ork Akıncı',race:'ork',hp:48,role:'yakin',r:12,dice:1,faces:['balta','vurus','vurus','vurus',null,null]},
+  sef:{name:'Goblin Şefi',race:'goblin',hp:170,role:'uzak',r:17,dice:2,elite:true,faces:['bomba','bomba','vurus','vurus','sis',null]},
+  kral:{name:'Hurda Kral',race:'goblin',hp:340,role:'yakin',r:25,dice:3,boss:true,faces:['balyoz','bomba','vurus','vurus','sis','cagir']},
+};
+const ESK = {
+  vurus:{name:'Vuruş',dmg:5,melee:true},
+  hancer:{name:'Hançer',dmg:9,melee:true},
+  balta:{name:'Balta',dmg:11,melee:true,el:'ates'},
+  bomba:{name:'Bomba',dmg:4,el:'ates',aoe:55,status:'yanik',range:200},
+  sis:{name:'Kara Sis',dmg:3,el:'karanlik',aoe:90,status:'lanet',range:200},
+  balyoz:{name:'Balyoz',dmg:14,melee:true},
+  cagir:{name:'Çağrı',summon:'goblin',n:2},
+};
+const NODES = ['savas','savas','elit','kamp','savas','boss'];
+const NODE_TR = {savas:'Savaş',elit:'Elit',kamp:'Kamp',boss:'Boss'};
+const WAVES = {
+  savas0:[[['goblin','goblin'],['haydut','goblin'],['haydut','haydut','goblin']],
+          [['haydut','goblin'],['goblin','goblin','goblin'],['haydut','orkE']]],
+  savas1:[[['goblin','goblin','haydut'],['orkE','goblin'],['orkE','haydut','goblin']],
+          [['haydut','haydut'],['orkE','goblin','goblin'],['orkE','haydut','goblin']]],
+  savas4:[[['orkE','orkE','goblin'],['haydut','haydut','goblin','goblin'],['orkE','orkE','haydut']],
+          [['orkE','goblin','goblin','goblin'],['haydut','haydut','orkE'],['orkE','orkE','goblin','goblin']]],
+  elit:  [[['goblin','goblin','haydut'],['sef','goblin','goblin']],
+          [['haydut','orkE'],['sef','haydut','goblin']]],
+  boss:  [[['kral'],['goblin','goblin','haydut'],['orkE','goblin','goblin']]],
+};
+
+/* ================= RUN DURUMU ================= */
+let RUN = null, uid = 1;
+function newRune(id){ return {uid:uid++, id, lvl:0}; }
+function newHero(race){ return {uid:uid++, race, hp:RACES[race].hp, maxhp:RACES[race].hp, die:{type:'normal', faces:[null,null,null,null,null,null]}, cell:null}; }
+
+function startRun(races){
+  RUN = { node:0, heroes:[], inv:[], diceInv:{demir:0}, stats:[], decisions:0, selRune:null, selHero:null, seed:SEED };
+  races.forEach(r => RUN.heroes.push(newHero(r)));
+  const cells = [[1,0],[0,1],[2,1],[1,1],[1,2]];
+  RUN.heroes.forEach((h,i)=> h.cell = cells[i]);
+  const pool = shuffle(Object.keys(RUNES));
+  for(let i=0;i<CFG.START_RUNES_PER_HERO*races.length;i++) RUN.inv.push(newRune(pool[i%pool.length]));
+  showPrep();
+}
+
+/* ================= EKRANLAR ================= */
+const $ = id => document.getElementById(id);
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===id)); }
+
+function initStart(){
+  SEED = Math.floor(Math.random()*1e9); rnd = mulberry32(SEED);
+  $('seedLbl').textContent = 'seed ' + SEED;
+  const chosen = new Set();
+  const box = $('raceChoices'); box.innerHTML='';
+  PLAYER_RACES.forEach(r=>{
+    const R_ = RACES[r];
+    const d = document.createElement('div'); d.className='card opt';
+    const affs = Object.entries(R_.aff).map(([e,v])=>`<span style="color:${EL[e].color}">${EL[e].name} %${v*100}</span>`).join(' · ');
+    const rels = PLAYER_RACES.filter(o=>o!==r).map(o=>`<span class="rel-${rel(r,o)}">${RACES[o].name}: ${REL_TR[rel(r,o)]}</span>`).join('<br>');
+    d.innerHTML = `<h3 style="color:${R_.color}">${R_.name}</h3><div>Can ${R_.hp} · ${R_.role==='yakin'?'Yakın':'Uzak'}</div><div style="margin:6px 0">${affs}</div><div class="dim">${rels}</div>`;
+    d.onclick = ()=>{ if(chosen.has(r)) chosen.delete(r); else if(chosen.size<3) chosen.add(r); d.style.outline = chosen.has(r)?'2px solid #ffcc4d':''; $('startBtn').disabled = chosen.size!==3; };
+    box.appendChild(d);
+  });
+  $('startBtn').onclick = ()=> startRun([...chosen]);
+  show('start');
+}
+
+function mapBar(){
+  return NODES.map((n,i)=>`<span class="${i===RUN.node?'cur':i<RUN.node?'done':''}">${i+1}. ${NODE_TR[n]}</span>`).join('');
+}
+function pctClass(v){ return v>=2?'p200':v>=1.5?'p150':v<=0.5?'p50':'p100'; }
+function runeLabel(ru, race){
+  const D = RUNES[ru.id]; const a = race?aff(race,D.el):null;
+  return `<span class="dot" style="background:${EL[D.el].color}"></span>${D.name}${ru.lvl?' +'+ru.lvl:''}` + (race?` <span class="pct ${pctClass(a)}">%${a*100}</span>`:'');
+}
+function selRuneObj(){
+  const s = RUN.selRune; if(!s) return null;
+  if(s.from==='inv') return RUN.inv[s.idx];
+  const h = RUN.heroes.find(h=>h.uid===s.hero); return h.die.faces[s.face];
+}
+
+function showPrep(){
+  show('prep');
+  $('mapBar').innerHTML = mapBar();
+  $('prepInfo').textContent = `seed ${RUN.seed} · karar: ${RUN.decisions}`;
+  const selR = selRuneObj();
+  // takım
+  const team = $('team'); team.innerHTML='';
+  RUN.heroes.forEach(h=>{
+    const Rc = RACES[h.race];
+    const c = document.createElement('div'); c.className='card hero'+(RUN.selHero===h.uid?' selhero':'');
+    const affs = Object.entries(Rc.aff).map(([e,v])=>`<span style="color:${EL[e].color}">${EL[e].name} %${v*100}</span>`).join(' ');
+    const preview = selR ? ` · bu rün: <span class="pct ${pctClass(aff(h.race,RUNES[selR.id].el))}">%${aff(h.race,RUNES[selR.id].el)*100}</span>` : '';
+    const dieOpts = ['normal','demir'].filter(t=> t===h.die.type || (RUN.diceInv[t]||0)>0 || t==='normal')
+      .map(t=>`<option value="${t}" ${t===h.die.type?'selected':''}>${DIE[t].name}${t==='demir'?' (×2 yavaş, ×2 güç)':''}</option>`).join('');
+    c.innerHTML = `<div class="hd"><b style="color:${Rc.color}">${Rc.name}</b><span>♥ ${Math.round(h.hp)}/${h.maxhp} · ${Rc.role==='yakin'?'Yakın':'Uzak'}</span></div>
+      <div class="dim" style="font-size:12px">${affs}${preview}</div>
+      <div style="margin-top:5px"><select data-die="${h.uid}">${dieOpts}</select></div>
+      <div class="faces"></div>`;
+    c.querySelector('.hd').onclick = ()=>{ RUN.selHero = RUN.selHero===h.uid?null:h.uid; showPrep(); };
+    c.querySelector('select').onchange = e => setDie(h, e.target.value);
+    const fw = c.querySelector('.faces');
+    h.die.faces.forEach((ru,fi)=>{
+      const f = document.createElement('div');
+      const isSel = RUN.selRune && RUN.selRune.from==='face' && RUN.selRune.hero===h.uid && RUN.selRune.face===fi;
+      f.className = 'face'+(ru?' filled el-'+RUNES[ru.id].el:'')+(isSel?' sel':'');
+      f.innerHTML = `<span class="n">${fi+1}</span>` + (ru ? `${runeLabel(ru,h.race)}<div class="dim">${RUNES[ru.id].dmg?RUNES[ru.id].dmg+' hasar':RUNES[ru.id].heal+' iyileştirme'} · ${TARGET_TR[RUNES[ru.id].target]} · CD ${RUNES[ru.id].cd}sn</div>` : '<span class="dim">boş</span>');
+      f.onclick = ()=> clickFace(h, fi);
+      fw.appendChild(f);
+    });
+    team.appendChild(c);
+  });
+  // envanter
+  const inv = $('inv'); inv.innerHTML = RUN.inv.length?'':'<span class="dim">boş</span>';
+  RUN.inv.forEach((ru,i)=>{
+    const ch = document.createElement('span');
+    ch.className = 'chip el-'+RUNES[ru.id].el + (RUN.selRune && RUN.selRune.from==='inv' && RUN.selRune.idx===i ? ' sel':'');
+    ch.innerHTML = runeLabel(ru) + ` <span class="dim">${TARGET_TR[RUNES[ru.id].target]}</span>`;
+    ch.onclick = ()=>{ RUN.selRune = (RUN.selRune && RUN.selRune.from==='inv' && RUN.selRune.idx===i)?null:{from:'inv',idx:i}; showPrep(); };
+    inv.appendChild(ch);
+  });
+  if(RUN.selRune && RUN.selRune.from==='face'){
+    const b = document.createElement('button'); b.textContent='Seçili rünü envantere geri koy'; b.style.marginTop='6px';
+    b.onclick = ()=>{ const h=RUN.heroes.find(x=>x.uid===RUN.selRune.hero); RUN.inv.push(h.die.faces[RUN.selRune.face]); h.die.faces[RUN.selRune.face]=null; RUN.selRune=null; RUN.decisions++; showPrep(); };
+    inv.appendChild(document.createElement('br')); inv.appendChild(b);
+  }
+  $('diceInv').textContent = `Demir Zar: ${RUN.diceInv.demir||0}`;
+  // grid
+  const g = $('grid'); g.innerHTML='';
+  for(let y=0;y<3;y++) for(let x=0;x<3;x++){
+    const cell = document.createElement('div'); cell.className='cell';
+    const occ = RUN.heroes.find(h=>h.cell && h.cell[0]===x && h.cell[1]===y);
+    if(occ){ cell.textContent = RACES[occ.race].name.slice(0,3); cell.style.color = RACES[occ.race].color; }
+    cell.onclick = ()=>{
+      if(!RUN.selHero) return;
+      const h = RUN.heroes.find(h=>h.uid===RUN.selHero);
+      if(occ && occ!==h) occ.cell = h.cell;
+      h.cell=[x,y]; RUN.decisions++; showPrep();
+    };
+    g.appendChild(cell);
+  }
+  // ilişkiler
+  const rels=[]; for(let i=0;i<RUN.heroes.length;i++) for(let j=i+1;j<RUN.heroes.length;j++){
+    const a=RUN.heroes[i].race,b=RUN.heroes[j].race,r=rel(a,b);
+    rels.push(`<div class="rel-${r}">${RACES[a].name} – ${RACES[b].name}: ${REL_TR[r]}${r==='dost'?' (aynı sayı → Yankı)':r==='dusman'?' (düşük atan Hırs, yüksek Rehavet, eşit → Kavga)':''}</div>`);
+  }
+  $('rels').innerHTML = rels.join('');
+  $('fightBtn').onclick = ()=> startBattle();
+}
+
+function clickFace(h, fi){
+  const s = RUN.selRune;
+  if(!s){ if(h.die.faces[fi]){ RUN.selRune={from:'face',hero:h.uid,face:fi}; showPrep(); } return; }
+  if(s.from==='inv'){
+    const ru = RUN.inv[s.idx]; const old = h.die.faces[fi];
+    h.die.faces[fi] = ru; RUN.inv.splice(s.idx,1); if(old) RUN.inv.push(old);
+  } else {
+    const src = RUN.heroes.find(x=>x.uid===s.hero);
+    if(src===h && s.face===fi){ RUN.selRune=null; showPrep(); return; }
+    const tmp = h.die.faces[fi]; h.die.faces[fi] = src.die.faces[s.face]; src.die.faces[s.face] = tmp;
+  }
+  RUN.selRune=null; RUN.decisions++; showPrep();
+}
+function setDie(h, t){
+  if(t===h.die.type) return;
+  if(h.die.type!=='normal') RUN.diceInv[h.die.type]=(RUN.diceInv[h.die.type]||0)+1;
+  if(t!=='normal') RUN.diceInv[t]--;
+  h.die.type=t; RUN.decisions++; showPrep();
+}
+
+/* ================= SAVAŞ ================= */
+const cv = $('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+let B = null, speed = 1, lastTs = 0, running = false, hudT = 0;
+document.querySelectorAll('[data-sp]').forEach(b=> b.onclick = ()=> speed = +b.dataset.sp);
+
+function mkStats(){ return {rolls:0,casts:0,cdHit:0,empty:0,kavgaLost:0,yanki:0,hirs:0,kavga:0,erime:0,arinma:0,heroDmg:{},enemyDmg:0}; }
+
+function startBattle(){
+  RUN.selRune=null;
+  const type = NODES[RUN.node];
+  const key = type==='savas' ? 'savas'+RUN.node : type;
+  const tmpl = pick(WAVES[key]);
+  B = { time:0, units:[], floats:[], lines:[], fx:[], waves:tmpl.map(w=>w.slice()), waveIdx:0, nextWaveAt:CFG.WAVE_WARN, warnEdge:pick(['top','bottom','left','right']),
+        lastSpawn:0, fatigueK:0, fatigueNext:CFG.FATIGUE_START, over:false, stats:mkStats(), decisions:RUN.decisions - (RUN.lastDecisions||0), type };
+  RUN.lastDecisions = RUN.decisions;
+  const cx=W/2, cy=H/2, sp=46;
+  RUN.heroes.filter(h=>h.hp>0).forEach(h=>{
+    const Rc=RACES[h.race];
+    B.units.push({side:'hero', hero:h, name:Rc.name, race:h.race, role:Rc.role, x:cx+(h.cell[0]-1)*sp, y:cy+(h.cell[1]-1)*sp, r:13,
+      hp:h.hp, maxhp:h.maxhp, alive:true, st:{}, cds:new Map(), pendingMod:0, kavgaNext:false,
+      dice:[{type:h.die.type, faces:h.die.faces, timer:0.4+R()*CFG.ROLL_INTERVAL*DIE[h.die.type].interval, last:null, flash:0, mark:null}]});
+    B.stats.heroDmg[Rc.name]=(B.stats.heroDmg[Rc.name]||0);
+  });
+  running = true; lastTs = performance.now(); hudT=0;
+  show('battle');
+  requestAnimationFrame(loop);
+}
+
+function spawnEnemy(kind, x, y){
+  const E = ENEMIES[kind];
+  const u = {side:'enemy', kind, name:E.name, race:E.race, role:E.role, x, y, r:E.r, hp:E.hp*CFG.ENEMY_HP_MULT, maxhp:E.hp*CFG.ENEMY_HP_MULT,
+    alive:true, st:{}, elite:E.elite, boss:E.boss, dice:[]};
+  for(let i=0;i<E.dice;i++) u.dice.push({faces:E.faces, timer:1.2+i*1.0+R()*1.5, last:null, flash:0, mark:null});
+  B.units.push(u); return u;
+}
+function edgePoint(edge, k, n){
+  const t = (k+1)/(n+1);
+  if(edge==='top') return [60+t*(W-120), 30];
+  if(edge==='bottom') return [60+t*(W-120), H-30];
+  if(edge==='left') return [30, 60+t*(H-120)];
+  return [W-30, 60+t*(H-120)];
+}
+
+const alive = side => B.units.filter(u=>u.alive && u.side===side);
+const dist = (a,b) => Math.hypot(a.x-b.x, a.y-b.y);
+function nearest(u, side){ let best=null,bd=1e9; for(const o of alive(side)){ const d=dist(u,o); if(d<bd){bd=d;best=o;} } return best; }
+
+function float(u, text, color='#fff', big=false){ B.floats.push({x:u.x+(Math.random()*16-8), y:u.y-u.r-34, text, color, t:1.1, big}); }
+function line(a, b, color, label){ B.lines.push({a,b,color,t:0.9}); if(label) B.floats.push({x:(a.x+b.x)/2, y:(a.y+b.y)/2-6, text:label, color, t:1.1, big:true}); }
+function shot(a, b, color){ B.fx.push({x1:a.x,y1:a.y,x2:b.x,y2:b.y,color,t:0.18}); }
+
+function damage(t, amt, src){
+  if(!t.alive || amt<=0) return;
+  t.hp -= amt; float(t, Math.round(amt), src&&src.side==='hero'?'#ffd27a':'#ff8a8a');
+  if(src && src.side==='hero') B.stats.heroDmg[src.name]=(B.stats.heroDmg[src.name]||0)+amt;
+  if(src && src.side==='enemy') B.stats.enemyDmg+=amt;
+  if(t.hp<=0){ t.hp=0; t.alive=false; float(t, t.side==='hero'?'DÜŞTÜ':'✕', '#ff5555', true); }
+}
+function heal(t, amt){ if(!t.alive) return; const h=Math.min(amt, t.maxhp-t.hp); if(h>0){ t.hp+=h; float(t,'+'+Math.round(h),'#7dff7d'); } }
+function applyStatus(t, s){
+  if(!t.alive) return;
+  if(s==='yanik') t.st.yanik=CFG.YANIK_T;
+  if(s==='donma') t.st.donma=CFG.DONMA_T;
+  if(s==='lanet') t.st.lanet=CFG.LANET_T;
+  if(s==='kutsama') t.st.kutsama=CFG.KUTSAMA_T;
+}
+
+/* ---- kahraman yetenekleri ---- */
+function heroTargets(u, D){
+  const e = nearest(u,'enemy'); if(!e) return [];
+  if(D.target==='single') return [e];
+  const rad = D.target==='cone'?60:80;
+  return alive('enemy').filter(o=> dist(o,e)<=rad);
+}
+function castRune(u, die, ru, mod){
+  const D = RUNES[ru.id]; const a = aff(u.race, D.el); const w = DIE[die.type].power; const lv = 1+CFG.UPGRADE_BONUS*ru.lvl;
+  float(u, D.name, EL[D.el].color);
+  if(D.target==='ally'){
+    const al = alive('hero').sort((p,q)=>p.hp/p.maxhp-q.hp/q.maxhp)[0]; if(!al) return;
+    heal(al, D.heal*a*w*lv*(1+mod)); applyStatus(al, D.status); shot(u,al,EL[D.el].color); return;
+  }
+  const ts = heroTargets(u, D);
+  for(const t of ts){
+    let bonus = mod + (t.st.lanet?CFG.LANET_BONUS:0), react = 1, skipStatus=false, extra=0;
+    if(D.el==='buz' && t.st.yanik){ react=CFG.ERIME_MULT; delete t.st.yanik; skipStatus=true; B.stats.erime++; float(t,'ERİME','#6cc8ff',true); }
+    if(D.el==='kutsal' && t.st.lanet){ delete t.st.lanet; extra=CFG.ARINMA_DMG; B.stats.arinma++; float(t,'ARINMA','#ffe066',true); alive('hero').forEach(h=>heal(h,CFG.ARINMA_HEAL)); }
+    const dmg = D.dmg*a*w*lv*(1+bonus)*react + extra;
+    shot(u,t,EL[D.el].color);
+    damage(t, dmg, u);
+    if(D.lifesteal) heal(u, dmg*D.lifesteal);
+    if(D.status && !skipStatus) applyStatus(t, D.status);
+  }
+}
+function basicAttack(u, die, mod){
+  const e = nearest(u,'enemy'); if(!e) return;
+  const range = u.role==='yakin' ? CFG.MELEE_RANGE+u.r+e.r : CFG.RANGED_RANGE;
+  if(dist(u,e)>range){ float(u,'ıska','#888'); return; }
+  shot(u,e,'#bbbbbb'); damage(e, CFG.BASIC_DMG*DIE[die.type].power*(1+mod), u);
+}
+
+function heroRoll(u, d){
+  const n = 1+RI(6);
+  d.last={n,t:B.time}; d.flash=0.7; d.mark=null;
+  B.stats.rolls++;
+  let fizzle=false, mod=0, echoPartner=null, kavgaWith=null; const lower=[], higher=[];
+  if(u.kavgaNext){ u.kavgaNext=false; fizzle=true; B.stats.kavgaLost++; }
+  for(const m of alive('hero')){
+    if(m===u) continue; const md=m.dice[0];
+    if(!md.last || B.time-md.last.t>CFG.COMPARE_WINDOW) continue;
+    const r = rel(u.race, m.race);
+    if(r==='dost' && md.last.n===n && !echoPartner) echoPartner=m;
+    if(r==='dusman'){ if(md.last.n===n){ if(!kavgaWith) kavgaWith=m; } else if(n<md.last.n) lower.push(m); else higher.push(m); }
+  }
+  if(kavgaWith){ fizzle=true; kavgaWith.kavgaNext=true; B.stats.kavga++; line(u,kavgaWith,'#ff4d4d','KAVGA'); }
+  else if(lower.length){ mod+=CFG.HIRS; B.stats.hirs++; lower.forEach(m=>{ m.pendingMod=Math.max(-0.5,m.pendingMod+CFG.REHAVET); line(u,m,'#ffb347'); }); float(u,'HIRS','#ffb347',true); }
+  else if(higher.length){ mod+=CFG.REHAVET; B.stats.hirs++; higher.forEach(m=>{ m.pendingMod=Math.min(CFG.MOD_CAP,m.pendingMod+CFG.HIRS); line(u,m,'#ffb347'); float(m,'HIRS','#ffb347'); }); float(u,'rehavet','#c89b5a'); }
+  const totalMod = Math.max(-0.5, Math.min(CFG.MOD_CAP, u.pendingMod+mod)); u.pendingMod=0;
+  if(fizzle){ d.mark='kavga'; float(u,'boşa','#ff4d4d'); return; }
+  const ru = d.faces[n-1];
+  if(!ru){ B.stats.empty++; d.mark='empty'; return; }
+  if((u.cds.get(ru.uid)||0)>0){ B.stats.cdHit++; d.mark='cd'; basicAttack(u,d,totalMod); return; }
+  d.col = EL[RUNES[ru.id].el].color;
+  castRune(u,d,ru,totalMod); u.cds.set(ru.uid, RUNES[ru.id].cd); B.stats.casts++;
+  if(echoPartner){
+    B.stats.yanki++; line(u,echoPartner,'#5dff7a','YANKI');
+    castRune(u,d,ru,totalMod);
+    const pd=echoPartner.dice[0], pf=pd.faces[pd.last.n-1]; if(pf) castRune(echoPartner,pd,pf,0);
+  }
+}
+
+/* ---- düşman zarları ---- */
+function enemyRoll(u, d){
+  const n=1+RI(6); d.last={n,t:B.time}; d.flash=0.7;
+  const k=d.faces[n-1]; if(!k){ d.mark='empty'; return; } d.mark=null;
+  const S=ESK[k]; d.col = S.el?EL[S.el].color:'#ff8080';
+  if(S.summon){ float(u,S.name,'#ff9'); for(let i=0;i<S.n;i++) spawnEnemy(S.summon, u.x+(R()*60-30), u.y+(R()*60-30)); return; }
+  const t=nearest(u,'hero'); if(!t) return;
+  const range = S.melee ? CFG.MELEE_RANGE+u.r+t.r : (S.range||CFG.RANGED_RANGE);
+  if(dist(u,t)>range) return;
+  const dmg = S.dmg * (S.el?aff(u.race,S.el):1) * CFG.ENEMY_DMG_MULT;
+  if(u.elite||u.boss) float(u,S.name,'#ff9');
+  const ts = S.aoe ? alive('hero').filter(h=>dist(h,t)<=S.aoe) : [t];
+  for(const h of ts){ shot(u,h,S.el?EL[S.el].color:'#ff8080'); damage(h, dmg*(1+(h.st.lanet?CFG.LANET_BONUS:0)), u); if(S.status) applyStatus(h,S.status); }
+}
+
+/* ---- adım ---- */
+function step(dt){
+  B.time += dt;
+  // dalga
+  if(B.waveIdx < B.waves.length){
+    const aliveE = alive('enemy').length;
+    if(B.nextWaveAt===null && (aliveE<=1 || B.time-B.lastSpawn>=CFG.WAVE_GAP)){ B.nextWaveAt=B.time+CFG.WAVE_WARN; B.warnEdge=pick(['top','bottom','left','right']); }
+    if(B.nextWaveAt!==null && B.time>=B.nextWaveAt){
+      const w=B.waves[B.waveIdx]; w.forEach((k,i)=>{ const [x,y]=edgePoint(B.warnEdge,i,w.length); spawnEnemy(k,x,y); });
+      B.waveIdx++; B.lastSpawn=B.time; B.nextWaveAt=null;
+    }
+  }
+  // Kader Saati
+  if(B.time>=B.fatigueNext){ B.fatigueK++; B.fatigueNext+=1; for(const u of B.units) if(u.alive) damage(u,B.fatigueK,null); }
+  for(const u of B.units){
+    if(!u.alive) continue;
+    // durumlar
+    if(u.st.yanik){ u.hp-=CFG.YANIK_DPS*dt; u.st.yanik-=dt; if(u.st.yanik<=0) delete u.st.yanik; if(u.hp<=0){u.hp=0;u.alive=false;float(u,'✕','#f55',true);continue;} }
+    if(u.st.kutsama){ u.hp=Math.min(u.maxhp,u.hp+CFG.KUTSAMA_HPS*dt); u.st.kutsama-=dt; if(u.st.kutsama<=0) delete u.st.kutsama; }
+    if(u.st.lanet){ u.st.lanet-=dt; if(u.st.lanet<=0) delete u.st.lanet; }
+    const frozen = !!u.st.donma; if(frozen){ u.st.donma-=dt; if(u.st.donma<=0) delete u.st.donma; }
+    if(u.cds) for(const [k,v] of u.cds) if(v>0) u.cds.set(k, v-dt);
+    for(const d of u.dice){ if(d.flash>0) d.flash-=dt; if(d.land>0) d.land-=dt; }
+    if(frozen) continue;
+    // hareket
+    const foe = nearest(u, u.side==='hero'?'enemy':'hero');
+    if(foe){
+      const d = dist(u,foe), spd = (u.side==='hero'?CFG.HERO_SPEED:CFG.ENEMY_SPEED)*(u.boss?0.7:1);
+      let dir=0;
+      if(u.role==='yakin'){ if(d>CFG.MELEE_RANGE+u.r+foe.r-4) dir=1; }
+      else { const keep = u.side==='hero'?CFG.RANGED_RANGE-20:140; if(d>keep) dir=1; else if(d<90) dir=-1; }
+      if(dir){ u.x += (foe.x-u.x)/d*spd*dt*dir; u.y += (foe.y-u.y)/d*spd*dt*dir; }
+    }
+    u.x=Math.max(20,Math.min(W-20,u.x)); u.y=Math.max(46,Math.min(H-26,u.y));
+    // zar
+    for(const d of u.dice){
+      if(d.rolling>0){
+        d.rolling -= dt; d.tick -= dt;
+        if(d.tick<=0){ d.showN = 1+Math.floor(Math.random()*6); d.tick = 0.06; }   // kozmetik: seed'i bozmaz
+        if(d.rolling<=0){
+          d.rolling = 0; d.land = 0.35;
+          if(u.side==='hero') heroRoll(u,d); else enemyRoll(u,d);
+          if(!u.alive) break;
+        }
+        continue;
+      }
+      d.timer -= dt;
+      if(d.timer<=0){
+        const iv = u.side==='hero' ? CFG.ROLL_INTERVAL*DIE[d.type].interval : CFG.ROLL_INTERVAL;
+        d.timer += iv;
+        d.rolling = CFG.ROLL_ANIM; d.tick = 0; d.spin = Math.random()<0.5?-1:1; d.col = null;
+      }
+    }
+  }
+  // ayrışma
+  const al = B.units.filter(u=>u.alive);
+  for(let i=0;i<al.length;i++) for(let j=i+1;j<al.length;j++){
+    const a=al[i], b=al[j], d=dist(a,b), m=a.r+b.r;
+    if(d<m && d>0.01){ const p=(m-d)/2; const nx=(a.x-b.x)/d, ny=(a.y-b.y)/d; a.x+=nx*p; a.y+=ny*p; b.x-=nx*p; b.y-=ny*p; }
+  }
+  B.floats.forEach(f=>{f.t-=dt; f.y-=18*dt;}); B.floats=B.floats.filter(f=>f.t>0);
+  B.lines.forEach(l=>l.t-=dt); B.lines=B.lines.filter(l=>l.t>0);
+  B.fx.forEach(l=>l.t-=dt); B.fx=B.fx.filter(l=>l.t>0);
+  // bitiş
+  if(!alive('hero').length) return endBattle(false);
+  if(B.waveIdx>=B.waves.length && B.nextWaveAt===null && !alive('enemy').length) return endBattle(true);
+}
+
+function endBattle(won){
+  if(B.over) return; B.over=true; running=false;
+  for(const u of B.units) if(u.side==='hero') u.hero.hp = u.alive ? Math.max(1,Math.round(u.hp)) : 1;
+  const s = B.stats;
+  RUN.stats.push({node:RUN.node+1, type:NODE_TR[B.type], won, dur:B.time, decisions:B.decisions, ...s});
+  if(!won) return endRun(false);
+  if(NODES[RUN.node]==='boss') return endRun(true);
+  RUN.node++;
+  setTimeout(()=> showLoot(), 700);
+}
+
+/* ---- çizim ---- */
+const PIPS = {1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],
+  5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+function roundRect(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function drawDie(x,y,d,col){
+  const sz=18;
+  let rot=0, hop=0, scale=1, n=d.last?d.last.n:null, rolling=d.rolling>0;
+  if(rolling){
+    const p = 1 - d.rolling/CFG.ROLL_ANIM;               // 0 → 1
+    rot = d.spin * (1-Math.pow(1-p,3)) * Math.PI*3;        // yavaşlayarak döner
+    hop = Math.sin(p*Math.PI) * 14;                        // havaya zıplar
+    n = d.showN || 1;
+  } else if(d.land>0){
+    scale = 1 + 0.35*Math.sin((d.land/0.35)*Math.PI);      // yere değince "pop"
+  }
+  // gölge
+  ctx.fillStyle='rgba(0,0,0,'+(rolling?0.25:0.35)+')';
+  ctx.beginPath(); ctx.ellipse(x, y+sz/2+2, sz/2*(1-hop/40), 2.5, 0, 0, Math.PI*2); ctx.fill();
+  ctx.save(); ctx.translate(x, y-hop); ctx.rotate(rot); ctx.scale(scale, scale);
+  const face = rolling ? '#f4f1e8' : (d.mark==='empty' ? '#3a3f4c' : d.mark==='kavga' ? '#5a1f22' : (d.col ? d.col : '#f4f1e8'));
+  roundRect(-sz/2,-sz/2,sz,sz,4); ctx.fillStyle=face; ctx.fill();
+  ctx.lineWidth = d.mark && !rolling ? 2.5 : 1.2;
+  ctx.strokeStyle = rolling ? '#888' : d.mark==='cd' ? '#ffcc4d' : d.mark==='kavga' ? '#ff4d4d' : d.mark==='empty' ? '#666' : col;
+  ctx.stroke();
+  if(n){
+    ctx.fillStyle = (!rolling && d.mark==='empty') ? '#8a8f9c' : '#1a1a1a';
+    for(const [px,py] of PIPS[n]){ ctx.beginPath(); ctx.arc(px*4.6, py*4.6, 1.9, 0, Math.PI*2); ctx.fill(); }
+  }
+  if(!rolling && d.mark==='kavga'){ ctx.strokeStyle='#ff4d4d'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(-6,-6); ctx.lineTo(6,6); ctx.moveTo(6,-6); ctx.lineTo(-6,6); ctx.stroke(); }
+  ctx.restore();
+}
+function draw(){
+  ctx.fillStyle='#0d0f14'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#1a1f2b'; ctx.beginPath(); ctx.ellipse(W/2,H/2,W/2-14,H/2-14,0,0,Math.PI*2); ctx.fill();
+  if(B.nextWaveAt!==null){
+    ctx.fillStyle='rgba(255,60,60,'+(0.25+0.2*Math.sin(B.time*10))+')';
+    const e=B.warnEdge; if(e==='top') ctx.fillRect(0,0,W,14); if(e==='bottom') ctx.fillRect(0,H-14,W,14); if(e==='left') ctx.fillRect(0,0,14,H); if(e==='right') ctx.fillRect(W-14,0,14,H);
+  }
+  for(const f of B.fx){ ctx.strokeStyle=f.color; ctx.globalAlpha=Math.min(1,f.t*6); ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(f.x1,f.y1); ctx.lineTo(f.x2,f.y2); ctx.stroke(); }
+  ctx.globalAlpha=1;
+  for(const l of B.lines){ ctx.strokeStyle=l.color; ctx.globalAlpha=Math.min(1,l.t*2); ctx.lineWidth=4; ctx.setLineDash([6,4]); ctx.beginPath(); ctx.moveTo(l.a.x,l.a.y-l.a.r-18); ctx.lineTo(l.b.x,l.b.y-l.b.r-18); ctx.stroke(); ctx.setLineDash([]); }
+  ctx.globalAlpha=1;
+  const order=[...B.units].sort((a,b)=>a.y-b.y);
+  for(const u of order){
+    if(!u.alive){ ctx.globalAlpha=0.25; }
+    const col = RACES[u.race].color;
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(u.x,u.y,u.r,0,Math.PI*2); ctx.fill();
+    ctx.lineWidth = u.side==='enemy'?3:2; ctx.strokeStyle = u.side==='enemy'?'#ff3b3b':'#ffffff'; ctx.stroke();
+    if(u.st.donma){ ctx.strokeStyle='#6cc8ff'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(u.x,u.y,u.r+4,0,Math.PI*2); ctx.stroke(); }
+    ctx.fillStyle='#111'; ctx.font='bold '+(u.boss?14:11)+'px system-ui'; ctx.textAlign='center'; ctx.fillText(u.name.slice(0,u.boss||u.elite?5:2), u.x, u.y+4);
+    ctx.globalAlpha=1;
+    if(!u.alive) continue;
+    const bw=u.r*2+6; ctx.fillStyle='#000'; ctx.fillRect(u.x-bw/2,u.y+u.r+3,bw,4);
+    ctx.fillStyle=u.side==='hero'?'#5dd35d':'#e05555'; ctx.fillRect(u.x-bw/2,u.y+u.r+3,bw*Math.max(0,u.hp/u.maxhp),4);
+    let sx=u.x-u.r; const sts=[['yanik','#ff7a3c'],['lanet','#b07cff'],['kutsama','#ffe066'],['donma','#6cc8ff']];
+    for(const [k,c] of sts) if(u.st[k]){ ctx.fillStyle=c; ctx.beginPath(); ctx.arc(sx,u.y+u.r+12,3,0,7); ctx.fill(); sx+=8; }
+    if(u.pendingMod){ ctx.fillStyle=u.pendingMod>0?'#ffb347':'#c89b5a'; ctx.font='10px system-ui'; ctx.fillText((u.pendingMod>0?'+':'')+Math.round(u.pendingMod*100)+'%', u.x+u.r+12, u.y-u.r); }
+    u.dice.forEach((d,i)=> drawDie(u.x+(i-(u.dice.length-1)/2)*22, u.y-u.r-15, d, col));
+  }
+  for(const f of B.floats){ ctx.globalAlpha=Math.min(1,f.t*2); ctx.fillStyle=f.color; ctx.font=(f.big?'bold 13px':'11px')+' system-ui'; ctx.textAlign='center'; ctx.fillText(f.text,f.x,f.y); }
+  ctx.globalAlpha=1;
+  if(B.time>=CFG.FATIGUE_START){ ctx.fillStyle='#ff5555'; ctx.font='bold 14px system-ui'; ctx.textAlign='left'; ctx.fillText('KADER SAATİ: '+B.fatigueK+' hasar/sn',20,24); }
+}
+function hud(){
+  const s=B.stats, m=Math.max(B.time/60, 1/60);
+  const cdPct = s.rolls? Math.round(s.cdHit/s.rolls*100):0;
+  const dmg = Object.entries(s.heroDmg).map(([k,v])=>`<tr><td>${k}</td><td>${Math.round(v)}</td></tr>`).join('');
+  $('hudBody').innerHTML = `<b>${NODE_TR[B.type]}</b> · düğüm ${RUN.node+1}/6<br>
+   <table>
+   <tr><td>Süre</td><td>${B.time.toFixed(1)} sn</td></tr>
+   <tr><td>Dalga</td><td>${B.waveIdx}/${B.waves.length}</td></tr>
+   <tr><td>Hazırlık kararları</td><td>${B.decisions}</td></tr>
+   <tr><td>Atış</td><td>${s.rolls}</td></tr>
+   <tr><td>Yetenek</td><td>${s.casts}</td></tr>
+   <tr><td>CD → Temel Vuruş</td><td>${s.cdHit} (%${cdPct})</td></tr>
+   <tr><td>Boş yüz</td><td>${s.empty}</td></tr>
+   <tr><td>Yankı /dk</td><td>${s.yanki} (${(s.yanki/m).toFixed(1)})</td></tr>
+   <tr><td>Hırs-Rehavet /dk</td><td>${s.hirs} (${(s.hirs/m).toFixed(1)})</td></tr>
+   <tr><td>Kavga /dk</td><td>${s.kavga} (${(s.kavga/m).toFixed(1)})</td></tr>
+   <tr><td>Erime / Arınma</td><td>${s.erime} / ${s.arinma}</td></tr>
+   </table><h3 style="margin-top:8px">Hasar</h3><table>${dmg}</table>`;
+}
+function loop(ts){
+  if(!running){ if(B) { draw(); hud(); } return; }
+  let dt = Math.min(0.05,(ts-lastTs)/1000); lastTs=ts;
+  const sim = dt*speed, n = Math.ceil(sim/0.02);
+  for(let i=0;i<n && running;i++) step(sim/n);
+  draw(); hudT-=dt; if(hudT<=0){ hud(); hudT=0.25; }
+  requestAnimationFrame(loop);
+}
+
+/* ================= GANİMET / KAMP ================= */
+function showLoot(){
+  show('loot'); const box=$('lootOpts'); box.innerHTML=''; $('lootExtra').innerHTML='';
+  $('lootTitle').textContent='Ganimet: birini seç';
+  const opts=[];
+  const runeIds = shuffle(Object.keys(RUNES));
+  opts.push({k:'rune',id:runeIds[0]}); opts.push({k:'rune',id:runeIds[1]});
+  const extra=[]; if(RUN.heroes.length<CFG.MAX_TEAM) extra.push({k:'hero',race:pick(PLAYER_RACES),id:runeIds[2]});
+  extra.push({k:'dice',t:'demir'}); extra.push({k:'rest'});
+  opts.push(pick(extra));
+  opts.forEach(o=>{
+    const c=document.createElement('div'); c.className='card opt';
+    if(o.k==='rune'){ const D=RUNES[o.id]; c.innerHTML=`<h3>Rün</h3>${runeLabel({id:o.id,lvl:0})}<div class="dim">${D.dmg?D.dmg+' hasar':D.heal+' iyileştirme'} · ${TARGET_TR[D.target]} · CD ${D.cd}sn${D.status?' · '+D.status:''}</div><div style="margin-top:4px">${RUN.heroes.map(h=>`${RACES[h.race].name} <span class="pct ${pctClass(aff(h.race,D.el))}">%${aff(h.race,D.el)*100}</span>`).join(' · ')}</div>`; }
+    if(o.k==='hero'){ const Rc=RACES[o.race]; c.innerHTML=`<h3>Yeni kahraman</h3><b style="color:${Rc.color}">${Rc.name}</b> + ${runeLabel({id:o.id,lvl:0},o.race)}<div class="dim">${RUN.heroes.map(h=>`${RACES[h.race].name}: ${REL_TR[rel(o.race,h.race)]}`).join(' · ')}</div>`; }
+    if(o.k==='dice') c.innerHTML=`<h3>Zar</h3><b>Demir Zar</b><div class="dim">2 kat yavaş atılır, etkileri 2 kat güçlü</div>`;
+    if(o.k==='rest') c.innerHTML=`<h3>Dinlen</h3>Takımın canı %${CFG.REST_LOOT_HEAL*100} dolar`;
+    c.onclick=()=>{ takeLoot(o); if(NODES[RUN.node]==='kamp'){ show('loot'); $('lootOpts').innerHTML=''; $('lootExtra').innerHTML=''; showCamp(); } else showPrep(); };
+    box.appendChild(c);
+  });
+}
+function takeLoot(o){
+  if(o.k==='rune') RUN.inv.push(newRune(o.id));
+  if(o.k==='hero'){ const h=newHero(o.race); const used=RUN.heroes.map(x=>x.cell+''); const free=[[1,0],[0,1],[2,1],[1,1],[1,2],[0,0],[2,0],[0,2],[2,2]].find(c=>!used.includes(c+'')); h.cell=free; RUN.heroes.push(h); RUN.inv.push(newRune(o.id)); }
+  if(o.k==='dice') RUN.diceInv[o.t]=(RUN.diceInv[o.t]||0)+1;
+  if(o.k==='rest') RUN.heroes.forEach(h=>h.hp=Math.min(h.maxhp,h.hp+h.maxhp*CFG.REST_LOOT_HEAL));
+}
+function showCamp(){
+  $('lootTitle').textContent='Kamp: Dinlen ya da Yükselt';
+  const box=$('lootOpts');
+  const a=document.createElement('div'); a.className='card opt'; a.innerHTML=`<h3>Dinlen</h3>Takımın canı %${CFG.CAMP_HEAL*100} dolar`;
+  a.onclick=()=>{ RUN.heroes.forEach(h=>h.hp=Math.min(h.maxhp,h.hp+h.maxhp*CFG.CAMP_HEAL)); RUN.node++; showPrep(); };
+  const b=document.createElement('div'); b.className='card opt'; b.innerHTML=`<h3>Yükselt</h3>Bir rün +%${CFG.UPGRADE_BONUS*100} güçlenir`;
+  b.onclick=()=>{
+    const all=[]; RUN.heroes.forEach(h=>h.die.faces.forEach(ru=>{ if(ru) all.push([ru,h.race]); })); RUN.inv.forEach(ru=>all.push([ru,null]));
+    $('lootExtra').innerHTML='<h3>Hangi rün?</h3>';
+    all.forEach(([ru,race])=>{ const ch=document.createElement('span'); ch.className='chip el-'+RUNES[ru.id].el; ch.innerHTML=runeLabel(ru,race); ch.onclick=()=>{ ru.lvl++; RUN.node++; showPrep(); }; $('lootExtra').appendChild(ch); });
+  };
+  box.appendChild(a); box.appendChild(b);
+}
+
+/* ================= SON ================= */
+function endRun(won){
+  show('end');
+  $('endTitle').textContent = won ? 'Zafer — Hurda Kral düştü' : `Yenilgi — ${RUN.node+1}. düğümde (${NODE_TR[NODES[RUN.node]]})`;
+  const rows = RUN.stats.map(s=>{ const m=Math.max(s.dur/60,1/60); return `<tr><td>${s.node}. ${s.type}${s.won?'':' ✕'}</td><td>${s.dur.toFixed(0)}</td><td>${s.decisions}</td><td>${s.rolls}</td><td>${s.rolls?Math.round(s.cdHit/s.rolls*100):0}%</td><td>${s.rolls?Math.round(s.empty/s.rolls*100):0}%</td><td>${(s.yanki/m).toFixed(1)}</td><td>${(s.hirs/m).toFixed(1)}</td><td>${(s.kavga/m).toFixed(1)}</td><td>${s.erime}/${s.arinma}</td></tr>`; }).join('');
+  $('endSum').innerHTML = `<table class="sum"><tr><th>Düğüm</th><th>Süre sn</th><th>Karar</th><th>Atış</th><th>CD→Temel</th><th>Boş</th><th>Yankı/dk</th><th>Hırs/dk</th><th>Kavga/dk</th><th>Erime/Arınma</th></tr>${rows}</table>
+    <p class="dim">Takım: ${RUN.heroes.map(h=>RACES[h.race].name+' ('+DIE[h.die.type].name+')').join(', ')}</p>`;
+  const txt = [`Dicelings prototip 1 · seed ${RUN.seed} · ${won?'ZAFER':'YENİLGİ'}`,
+    `Takım: ${RUN.heroes.map(h=>RACES[h.race].name+'['+h.die.faces.map(f=>f?RUNES[f.id].name:'-').join(',')+']').join(' | ')}`,
+    ...RUN.stats.map(s=>`${s.node}.${s.type} ${s.won?'W':'L'} ${s.dur.toFixed(0)}sn karar=${s.decisions} atış=${s.rolls} cd=${s.cdHit} boş=${s.empty} yankı=${s.yanki} hırs=${s.hirs} kavga=${s.kavga} erime=${s.erime} arınma=${s.arinma}`),
+    `Notlar (sen doldur): ilk 2 dk'da ne yaptım / savaşta neyi okuyamadım / tekrar oynamak ister miyim:`].join('\n');
+  $('endTxt').value = txt;
+  $('againBtn').onclick = ()=> initStart();
+}
+
+/* ================= TEST KANCASI ================= */
+window.__debug = {
+  get RUN(){return RUN;}, get B(){return B;}, CFG,
+  autoPlace(){ let i=0; while(RUN.inv.length && i<60){ const h=RUN.heroes[i%RUN.heroes.length]; const f=h.die.faces.indexOf(null); if(f>=0) h.die.faces[f]=RUN.inv.shift(); i++; } showPrep(); },
+  smartPlace(){ // her rünü en yüksek uyumlu, boş yüzü olan kahramana ver
+    RUN.inv.sort((a,b)=>Math.max(...RUN.heroes.map(h=>aff(h.race,RUNES[b.id].el)))-Math.max(...RUN.heroes.map(h=>aff(h.race,RUNES[a.id].el))));
+    const left=[]; while(RUN.inv.length){ const ru=RUN.inv.shift(); const hs=RUN.heroes.filter(h=>h.die.faces.includes(null)).sort((p,q)=>aff(q.race,RUNES[ru.id].el)-aff(p.race,RUNES[ru.id].el)); if(hs.length) hs[0].die.faces[hs[0].die.faces.indexOf(null)]=ru; else left.push(ru); }
+    RUN.inv=left; showPrep(); },
+  fastForward(sec){ const n=Math.ceil(sec/0.02); for(let i=0;i<n && running;i++) step(0.02); },
+};
+initStart();
+</script>
+</body>
+</html>
