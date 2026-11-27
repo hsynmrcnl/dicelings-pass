@@ -1,0 +1,578 @@
+{
+  "Goblins/MiniGoblinWarrior": {
+    "url": "sprites/Goblins/MiniGoblinWarrior.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 9,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 5
+      },
+      {
+        "name": "action1",
+        "frames": 6
+      },
+      {
+        "name": "action2",
+        "frames": 3
+      },
+      {
+        "name": "action3",
+        "frames": 9
+      },
+      {
+        "name": "action4",
+        "frames": 7
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Goblins/MiniGoblinCrossbow": {
+    "url": "sprites/Goblins/MiniGoblinCrossbow.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 14,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 5
+      },
+      {
+        "name": "action1",
+        "frames": 6
+      },
+      {
+        "name": "action2",
+        "frames": 3
+      },
+      {
+        "name": "action3",
+        "frames": 14
+      },
+      {
+        "name": "action4",
+        "frames": 6
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      },
+      {
+        "name": "extra1",
+        "frames": 2
+      }
+    ]
+  },
+  "Bandits/MiniBanditThug": {
+    "url": "sprites/Bandits/MiniBanditThug.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "action3",
+        "frames": 5
+      },
+      {
+        "name": "action4",
+        "frames": 8
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Orcs/MiniOrc": {
+    "url": "sprites/Orcs/MiniOrc.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 6
+      }
+    ]
+  },
+  "Goblins/MiniGoblinShaman": {
+    "url": "sprites/Goblins/MiniGoblinShaman.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 10,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 7
+      },
+      {
+        "name": "action1",
+        "frames": 6
+      },
+      {
+        "name": "action2",
+        "frames": 3
+      },
+      {
+        "name": "action3",
+        "frames": 8
+      },
+      {
+        "name": "action4",
+        "frames": 10
+      },
+      {
+        "name": "action5",
+        "frames": 8
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 6
+      },
+      {
+        "name": "extra1",
+        "frames": 8
+      }
+    ]
+  },
+  "Goblins/MiniGoblinBoarRider": {
+    "url": "sprites/Goblins/MiniGoblinBoarRider.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 9,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 4
+      },
+      {
+        "name": "action2",
+        "frames": 3
+      },
+      {
+        "name": "action3",
+        "frames": 9
+      },
+      {
+        "name": "action4",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 7
+      },
+      {
+        "name": "extra1",
+        "frames": 7
+      }
+    ]
+  },
+  "Goblins/MiniGoblinKing": {
+    "url": "sprites/Goblins/MiniGoblinKing.png",
+    "frameWidth": 40,
+    "frameHeight": 40,
+    "cols": 13,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 13
+      },
+      {
+        "name": "action1",
+        "frames": 6
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "action3",
+        "frames": 8
+      },
+      {
+        "name": "action4",
+        "frames": 6
+      },
+      {
+        "name": "action5",
+        "frames": 4
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 6
+      }
+    ]
+  },
+  "Elves/MiniElfArcher": {
+    "url": "sprites/Elves/MiniElfArcher.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 10,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 10
+      },
+      {
+        "name": "action3",
+        "frames": 10
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Elves/MiniElfMage": {
+    "url": "sprites/Elves/MiniElfMage.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 11,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 11
+      },
+      {
+        "name": "action3",
+        "frames": 8
+      },
+      {
+        "name": "action4",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 8
+      }
+    ]
+  },
+  "Dwarfs/MiniDwarfWarrior": {
+    "url": "sprites/Dwarfs/MiniDwarfWarrior.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Dwarfs/MiniDwarfRifleman": {
+    "url": "sprites/Dwarfs/MiniDwarfRifleman.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 7,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 7
+      },
+      {
+        "name": "action3",
+        "frames": 6
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Orcs/MiniOrcWarrior": {
+    "url": "sprites/Orcs/MiniOrcWarrior.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "action3",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 6
+      }
+    ]
+  },
+  "Orcs/MiniOrcAxeThrower": {
+    "url": "sprites/Orcs/MiniOrcAxeThrower.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 6
+      },
+      {
+        "name": "action3",
+        "frames": 6
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Undead/MiniSkeleton": {
+    "url": "sprites/Undead/MiniSkeleton.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "action3",
+        "frames": 4
+      },
+      {
+        "name": "death",
+        "frames": 6
+      }
+    ]
+  },
+  "Undead/MiniSkeletonArcher": {
+    "url": "sprites/Undead/MiniSkeletonArcher.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 10,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 10
+      },
+      {
+        "name": "action3",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 3
+      },
+      {
+        "name": "death",
+        "frames": 6
+      }
+    ]
+  }
+}
