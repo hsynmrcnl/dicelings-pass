@@ -574,5 +574,121 @@
         "frames": 6
       }
     ]
+  },
+  "Elves/MiniElfSwordMan": {
+    "url": "sprites/Elves/MiniElfSwordMan.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 6
+      },
+      {
+        "name": "action3",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 8
+      }
+    ]
+  },
+  "Orcs/MiniOrcBerserker": {
+    "url": "sprites/Orcs/MiniOrcBerserker.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 4
+      },
+      {
+        "name": "action2",
+        "frames": 6
+      },
+      {
+        "name": "action3",
+        "frames": 6
+      },
+      {
+        "name": "action4",
+        "frames": 6
+      },
+      {
+        "name": "action5",
+        "frames": 4
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Undead/MiniNecromancer": {
+    "url": "sprites/Undead/MiniNecromancer.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "action3",
+        "frames": 7
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 8
+      }
+    ]
   }
 }
