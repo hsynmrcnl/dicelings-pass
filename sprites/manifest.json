@@ -2502,5 +2502,1929 @@
         "frames": 9
       }
     ]
+  },
+  "Elves/MiniElfArcaneArcher": {
+    "url": "sprites/Elves/MiniElfArcaneArcher.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 13,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 13
+      },
+      {
+        "name": "action3",
+        "frames": 9
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Elves/MiniElfHorseman": {
+    "url": "sprites/Elves/MiniElfHorseman.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 7,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 7
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 6
+      }
+    ]
+  },
+  "Elves/MiniElfPegasusRider": {
+    "url": "sprites/Elves/MiniElfPegasusRider.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 7,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 4
+      },
+      {
+        "name": "action2",
+        "frames": 3
+      },
+      {
+        "name": "action3",
+        "frames": 7
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 6
+      }
+    ]
+  },
+  "Elves/MiniElfSpearMan": {
+    "url": "sprites/Elves/MiniElfSpearMan.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 7,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 7
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Elves/MiniElfWarden": {
+    "url": "sprites/Elves/MiniElfWarden.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 8
+      },
+      {
+        "name": "action3",
+        "frames": 6
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Dwarfs/MiniDwarfBearRider": {
+    "url": "sprites/Dwarfs/MiniDwarfBearRider.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "action3",
+        "frames": 6
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Dwarfs/MiniDwarfDemolitionist": {
+    "url": "sprites/Dwarfs/MiniDwarfDemolitionist.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 9,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 6
+      },
+      {
+        "name": "action3",
+        "frames": 9
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Dwarfs/MiniDwarfHunter": {
+    "url": "sprites/Dwarfs/MiniDwarfHunter.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 7,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 7
+      },
+      {
+        "name": "action3",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Dwarfs/MiniDwarfMiner": {
+    "url": "sprites/Dwarfs/MiniDwarfMiner.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Dwarfs/MiniDwarfShieldbreaker": {
+    "url": "sprites/Dwarfs/MiniDwarfShieldbreaker.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 6
+      },
+      {
+        "name": "action3",
+        "frames": 6
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 6
+      }
+    ]
+  },
+  "Orcs/MiniOrcVeteran": {
+    "url": "sprites/Orcs/MiniOrcVeteran.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 6
+      }
+    ]
+  },
+  "Orcs/MiniWolfRider": {
+    "url": "sprites/Orcs/MiniWolfRider.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 4
+      },
+      {
+        "name": "action2",
+        "frames": 6
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Orcs/MiniGoblinThief": {
+    "url": "sprites/Orcs/MiniGoblinThief.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 4
+      },
+      {
+        "name": "action3",
+        "frames": 4
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Orcs/MiniGoblin": {
+    "url": "sprites/Orcs/MiniGoblin.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 4
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Undead/MiniDreadKnight": {
+    "url": "sprites/Undead/MiniDreadKnight.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "action3",
+        "frames": 8
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Undead/MiniGhost": {
+    "url": "sprites/Undead/MiniGhost.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 8
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Undead/MiniReaper": {
+    "url": "sprites/Undead/MiniReaper.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 8
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 6
+      }
+    ]
+  },
+  "Undead/MiniZombie": {
+    "url": "sprites/Undead/MiniZombie.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 9,
+    "rows": [
+      {
+        "name": "spawn",
+        "frames": 9
+      },
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 6
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "action3",
+        "frames": 4
+      },
+      {
+        "name": "action4",
+        "frames": 6
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "ForestProtectors/MiniDryadDeer": {
+    "url": "sprites/ForestProtectors/MiniDryadDeer.png",
+    "frameWidth": 40,
+    "frameHeight": 40,
+    "cols": 13,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 7
+      },
+      {
+        "name": "action1",
+        "frames": 12
+      },
+      {
+        "name": "action2",
+        "frames": 10
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 13
+      },
+      {
+        "name": "extra1",
+        "frames": 1
+      }
+    ]
+  },
+  "ForestProtectors/MiniDryadEnchantress": {
+    "url": "sprites/ForestProtectors/MiniDryadEnchantress.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 14,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 8
+      },
+      {
+        "name": "action3",
+        "frames": 9
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 14
+      }
+    ]
+  },
+  "ForestProtectors/MiniFairy": {
+    "url": "sprites/ForestProtectors/MiniFairy.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 3
+      },
+      {
+        "name": "move",
+        "frames": 4
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 6
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 3
+      }
+    ]
+  },
+  "ForestProtectors/MiniPixie": {
+    "url": "sprites/ForestProtectors/MiniPixie.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 3
+      },
+      {
+        "name": "move",
+        "frames": 4
+      },
+      {
+        "name": "action1",
+        "frames": 4
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 3
+      }
+    ]
+  },
+  "ForestProtectors/MiniTreant": {
+    "url": "sprites/ForestProtectors/MiniTreant.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 6
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "ForestProtectors/MiniYoungDryad": {
+    "url": "sprites/ForestProtectors/MiniYoungDryad.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 8
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 8
+      }
+    ]
+  },
+  "Lizardmen/MiniArmoredRaptor": {
+    "url": "sprites/Lizardmen/MiniArmoredRaptor.png",
+    "frameWidth": 40,
+    "frameHeight": 40,
+    "cols": 7,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 4
+      },
+      {
+        "name": "action2",
+        "frames": 7
+      },
+      {
+        "name": "action3",
+        "frames": 7
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Lizardmen/MiniLizardManDragonKin": {
+    "url": "sprites/Lizardmen/MiniLizardManDragonKin.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 20,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 6
+      },
+      {
+        "name": "action2",
+        "frames": 12
+      },
+      {
+        "name": "action3",
+        "frames": 20
+      },
+      {
+        "name": "action4",
+        "frames": 12
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 8
+      },
+      {
+        "name": "extra1",
+        "frames": 9
+      }
+    ]
+  },
+  "Lizardmen/MiniLizardManFirebreather": {
+    "url": "sprites/Lizardmen/MiniLizardManFirebreather.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 9,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 6
+      },
+      {
+        "name": "action2",
+        "frames": 9
+      },
+      {
+        "name": "action3",
+        "frames": 6
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 8
+      },
+      {
+        "name": "extra1",
+        "frames": 7
+      }
+    ]
+  },
+  "Lizardmen/MiniRaptor": {
+    "url": "sprites/Lizardmen/MiniRaptor.png",
+    "frameWidth": 40,
+    "frameHeight": 40,
+    "cols": 7,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 4
+      },
+      {
+        "name": "action2",
+        "frames": 7
+      },
+      {
+        "name": "action3",
+        "frames": 7
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Bandits/MiniBandit": {
+    "url": "sprites/Bandits/MiniBandit.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "action3",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Demons/MiniClawedDemon": {
+    "url": "sprites/Demons/MiniClawedDemon.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "action3",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Demons/MiniDemonFireKeeper": {
+    "url": "sprites/Demons/MiniDemonFireKeeper.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 5
+      },
+      {
+        "name": "action2",
+        "frames": 8
+      },
+      {
+        "name": "action3",
+        "frames": 8
+      },
+      {
+        "name": "action4",
+        "frames": 7
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 7
+      }
+    ]
+  },
+  "Demons/MiniDemoness": {
+    "url": "sprites/Demons/MiniDemoness.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 9,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 5
+      },
+      {
+        "name": "action2",
+        "frames": 9
+      },
+      {
+        "name": "action3",
+        "frames": 6
+      },
+      {
+        "name": "action4",
+        "frames": 7
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 7
+      }
+    ]
+  },
+  "Demons/MiniFireImp": {
+    "url": "sprites/Demons/MiniFireImp.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 9,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 5
+      },
+      {
+        "name": "action1",
+        "frames": 6
+      },
+      {
+        "name": "action2",
+        "frames": 9
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Demons/MiniHighDemon": {
+    "url": "sprites/Demons/MiniHighDemon.png",
+    "frameWidth": 40,
+    "frameHeight": 40,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 7
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 8
+      }
+    ]
+  },
+  "Goblins/MiniGoblin1": {
+    "url": "sprites/Goblins/MiniGoblin1.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 6
+      },
+      {
+        "name": "action2",
+        "frames": 6
+      },
+      {
+        "name": "action3",
+        "frames": 3
+      },
+      {
+        "name": "action4",
+        "frames": 4
+      },
+      {
+        "name": "action5",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Goblins/MiniGoblin2": {
+    "url": "sprites/Goblins/MiniGoblin2.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 6
+      },
+      {
+        "name": "action2",
+        "frames": 6
+      },
+      {
+        "name": "action3",
+        "frames": 3
+      },
+      {
+        "name": "action4",
+        "frames": 4
+      },
+      {
+        "name": "action5",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Goblins/MiniGoblinBarrel": {
+    "url": "sprites/Goblins/MiniGoblinBarrel.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 9,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 9
+      },
+      {
+        "name": "action1",
+        "frames": 6
+      },
+      {
+        "name": "action2",
+        "frames": 3
+      },
+      {
+        "name": "action3",
+        "frames": 8
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 6
+      },
+      {
+        "name": "extra1",
+        "frames": 6
+      }
+    ]
+  },
+  "Goblins/MiniGoblinBlunderbuss": {
+    "url": "sprites/Goblins/MiniGoblinBlunderbuss.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 11,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 11
+      },
+      {
+        "name": "action1",
+        "frames": 6
+      },
+      {
+        "name": "action2",
+        "frames": 3
+      },
+      {
+        "name": "action3",
+        "frames": 7
+      },
+      {
+        "name": "action4",
+        "frames": 7
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Goblins/MiniGoblinBoar": {
+    "url": "sprites/Goblins/MiniGoblinBoar.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 5,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 4
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Goblins/MiniGoblinBombCart": {
+    "url": "sprites/Goblins/MiniGoblinBombCart.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 19,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 7
+      },
+      {
+        "name": "action1",
+        "frames": 4
+      },
+      {
+        "name": "action2",
+        "frames": 3
+      },
+      {
+        "name": "action3",
+        "frames": 16
+      },
+      {
+        "name": "action4",
+        "frames": 10
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 8
+      },
+      {
+        "name": "extra1",
+        "frames": 7
+      },
+      {
+        "name": "extra2",
+        "frames": 19
+      },
+      {
+        "name": "extra3",
+        "frames": 9
+      }
+    ]
+  },
+  "Goblins/MiniGoblinClub": {
+    "url": "sprites/Goblins/MiniGoblinClub.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 4
+      },
+      {
+        "name": "action1",
+        "frames": 6
+      },
+      {
+        "name": "action2",
+        "frames": 3
+      },
+      {
+        "name": "action3",
+        "frames": 8
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
+  "Goblins/MiniGoblinDeadEye": {
+    "url": "sprites/Goblins/MiniGoblinDeadEye.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 12,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 8
+      },
+      {
+        "name": "action1",
+        "frames": 9
+      },
+      {
+        "name": "action2",
+        "frames": 6
+      },
+      {
+        "name": "action3",
+        "frames": 3
+      },
+      {
+        "name": "action4",
+        "frames": 7
+      },
+      {
+        "name": "action5",
+        "frames": 7
+      },
+      {
+        "name": "action6",
+        "frames": 7
+      },
+      {
+        "name": "action7",
+        "frames": 12
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 8
+      }
+    ]
+  },
+  "Goblins/MiniGoblinMiner": {
+    "url": "sprites/Goblins/MiniGoblinMiner.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 7,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 6
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "action3",
+        "frames": 7
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 6
+      }
+    ]
+  },
+  "Golems/MiniOvergrownGolem": {
+    "url": "sprites/Golems/MiniOvergrownGolem.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 8
+      },
+      {
+        "name": "action1",
+        "frames": 4
+      },
+      {
+        "name": "action2",
+        "frames": 5
+      },
+      {
+        "name": "action3",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 7
+      }
+    ]
+  },
+  "Vikings/MiniVikingSpearman": {
+    "url": "sprites/Vikings/MiniVikingSpearman.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 7,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 7
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Slimes/Green/MiniSpikedSlime": {
+    "url": "sprites/Slimes/Green/MiniSpikedSlime.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 5,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 3
+      },
+      {
+        "name": "move",
+        "frames": 5
+      },
+      {
+        "name": "action1",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Slimes/Red/MiniSpikedSlimeR": {
+    "url": "sprites/Slimes/Red/MiniSpikedSlimeR.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 5,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 3
+      },
+      {
+        "name": "move",
+        "frames": 5
+      },
+      {
+        "name": "action1",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Slimes/Green/MiniBigSlime": {
+    "url": "sprites/Slimes/Green/MiniBigSlime.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 5
+      },
+      {
+        "name": "action1",
+        "frames": 8
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "split",
+        "frames": 7
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Slimes/Dark/MiniBigSlimeD": {
+    "url": "sprites/Slimes/Dark/MiniBigSlimeD.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 5
+      },
+      {
+        "name": "action1",
+        "frames": 8
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "split",
+        "frames": 7
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "Slimes/Dark/MiniMutantSlimeD": {
+    "url": "sprites/Slimes/Dark/MiniMutantSlimeD.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 9,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 4
+      },
+      {
+        "name": "action1",
+        "frames": 5
+      },
+      {
+        "name": "action2",
+        "frames": 6
+      },
+      {
+        "name": "action3",
+        "frames": 5
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 6
+      },
+      {
+        "name": "extra1",
+        "frames": 9
+      }
+    ]
+  },
+  "Slimes/Green/MiniSlimeMonster": {
+    "url": "sprites/Slimes/Green/MiniSlimeMonster.png",
+    "frameWidth": 40,
+    "frameHeight": 40,
+    "cols": 10,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 8
+      },
+      {
+        "name": "action2",
+        "frames": 10
+      },
+      {
+        "name": "action3",
+        "frames": 7
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 7
+      }
+    ]
+  },
+  "Slimes/Red/MiniSlimeMonsterR": {
+    "url": "sprites/Slimes/Red/MiniSlimeMonsterR.png",
+    "frameWidth": 40,
+    "frameHeight": 40,
+    "cols": 10,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 8
+      },
+      {
+        "name": "action2",
+        "frames": 10
+      },
+      {
+        "name": "action3",
+        "frames": 7
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 7
+      }
+    ]
+  },
+  "Slimes/Red/MiniGiantSlimeR": {
+    "url": "sprites/Slimes/Red/MiniGiantSlimeR.png",
+    "frameWidth": 40,
+    "frameHeight": 40,
+    "cols": 9,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 5
+      },
+      {
+        "name": "action1",
+        "frames": 9
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "split",
+        "frames": 7
+      },
+      {
+        "name": "death",
+        "frames": 7
+      }
+    ]
+  },
+  "Slimes/Dark/MiniGiantSlimeD": {
+    "url": "sprites/Slimes/Dark/MiniGiantSlimeD.png",
+    "frameWidth": 40,
+    "frameHeight": 40,
+    "cols": 9,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 5
+      },
+      {
+        "name": "action1",
+        "frames": 9
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "split",
+        "frames": 7
+      },
+      {
+        "name": "death",
+        "frames": 7
+      }
+    ]
   }
 }
