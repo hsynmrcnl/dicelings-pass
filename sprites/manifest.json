@@ -1683,6 +1683,38 @@
       }
     ]
   },
+  "Pirates/MiniCannon": {
+    "url": "sprites/Pirates/MiniCannon.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 1
+      },
+      {
+        "name": "action1",
+        "frames": 4
+      },
+      {
+        "name": "fire",
+        "frames": 2
+      },
+      {
+        "name": "action2",
+        "frames": 3
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
+  },
   "Pirates/MiniPirateHarpooner": {
     "url": "sprites/Pirates/MiniPirateHarpooner.png",
     "frameWidth": 32,
