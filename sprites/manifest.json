@@ -4834,5 +4834,473 @@
         "frames": 6
       }
     ]
+  },
+  "DarkElves/MiniArrow": {
+    "url": "sprites/DarkElves/MiniArrow.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      },
+      {
+        "name": "fx2",
+        "frames": 3
+      }
+    ]
+  },
+  "StarWanderers/Effects/MiniStarWanderersArrow": {
+    "url": "sprites/StarWanderers/Effects/MiniStarWanderersArrow.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 1
+      },
+      {
+        "name": "fx2",
+        "frames": 3
+      },
+      {
+        "name": "fx3",
+        "frames": 4
+      },
+      {
+        "name": "fx4",
+        "frames": 4
+      }
+    ]
+  },
+  "Gnolls/MiniGnollsArrow": {
+    "url": "sprites/Gnolls/MiniGnollsArrow.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      }
+    ]
+  },
+  "CaveMonsters/Effects/MiniMagicBall": {
+    "url": "sprites/CaveMonsters/Effects/MiniMagicBall.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      },
+      {
+        "name": "fx2",
+        "frames": 4
+      }
+    ]
+  },
+  "DarkElves/Effects/MiniDarkElvesMagicBall": {
+    "url": "sprites/DarkElves/Effects/MiniDarkElvesMagicBall.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 6
+      },
+      {
+        "name": "fx2",
+        "frames": 4
+      }
+    ]
+  },
+  "OrderOfTheFire/Effects/MiniOrderOfTheFireFireBall": {
+    "url": "sprites/OrderOfTheFire/Effects/MiniOrderOfTheFireFireBall.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      },
+      {
+        "name": "fx2",
+        "frames": 4
+      }
+    ]
+  },
+  "OrderOfTheFire/Effects/MiniFireBullet": {
+    "url": "sprites/OrderOfTheFire/Effects/MiniFireBullet.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      },
+      {
+        "name": "fx2",
+        "frames": 2
+      }
+    ]
+  },
+  "StarWanderers/Effects/MiniBalloflight": {
+    "url": "sprites/StarWanderers/Effects/MiniBalloflight.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      },
+      {
+        "name": "fx2",
+        "frames": 4
+      }
+    ]
+  },
+  "Undead/Effects/MiniLichSpell": {
+    "url": "sprites/Undead/Effects/MiniLichSpell.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      },
+      {
+        "name": "fx2",
+        "frames": 4
+      },
+      {
+        "name": "fx3",
+        "frames": 4
+      },
+      {
+        "name": "fx4",
+        "frames": 4
+      }
+    ]
+  },
+  "Halloween/Effects/MiniHalloweenEffect": {
+    "url": "sprites/Halloween/Effects/MiniHalloweenEffect.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 5,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      },
+      {
+        "name": "fx2",
+        "frames": 4
+      }
+    ]
+  },
+  "Beastmen/Effects/MiniBall": {
+    "url": "sprites/Beastmen/Effects/MiniBall.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 5,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 5
+      },
+      {
+        "name": "fx2",
+        "frames": 3
+      }
+    ]
+  },
+  "MythicalCreatures/Effects/MiniMythicalCreaturesFireBall": {
+    "url": "sprites/MythicalCreatures/Effects/MiniMythicalCreaturesFireBall.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 6
+      },
+      {
+        "name": "fx2",
+        "frames": 4
+      }
+    ]
+  },
+  "Demons/MiniFireBall": {
+    "url": "sprites/Demons/MiniFireBall.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "cols": 5,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 3
+      },
+      {
+        "name": "fx2",
+        "frames": 5
+      }
+    ]
+  },
+  "Orcs/MiniThrowingAxe": {
+    "url": "sprites/Orcs/MiniThrowingAxe.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      }
+    ]
+  },
+  "Pirates/MiniHarpoon": {
+    "url": "sprites/Pirates/MiniHarpoon.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "cols": 1,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 1
+      }
+    ]
+  },
+  "Pirates/MiniCannonBall": {
+    "url": "sprites/Pirates/MiniCannonBall.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "cols": 1,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 1
+      }
+    ]
+  },
+  "BigMonsters/Effects/MiniExplosion": {
+    "url": "sprites/BigMonsters/Effects/MiniExplosion.png",
+    "frameWidth": 48,
+    "frameHeight": 32,
+    "cols": 9,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 9
+      }
+    ]
+  },
+  "Dwarfs/MiniGrenade": {
+    "url": "sprites/Dwarfs/MiniGrenade.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      },
+      {
+        "name": "fx2",
+        "frames": 7
+      },
+      {
+        "name": "fx3",
+        "frames": 8
+      },
+      {
+        "name": "fx4",
+        "frames": 6
+      }
+    ]
+  },
+  "Slimes/MiniSlimeSpikes": {
+    "url": "sprites/Slimes/MiniSlimeSpikes.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "cols": 5,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 5
+      },
+      {
+        "name": "fx2",
+        "frames": 5
+      },
+      {
+        "name": "fx3",
+        "frames": 5
+      }
+    ]
+  },
+  "DarkElves/MiniArrow2": {
+    "url": "sprites/DarkElves/MiniArrow2.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 1
+      },
+      {
+        "name": "fx2",
+        "frames": 4
+      }
+    ]
+  },
+  "AbyssArmy/Effects/MiniArrow1": {
+    "url": "sprites/AbyssArmy/Effects/MiniArrow1.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      }
+    ]
+  },
+  "CaveMonsters/Effects/MiniMagicBallV3": {
+    "url": "sprites/CaveMonsters/Effects/MiniMagicBallV3.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      },
+      {
+        "name": "fx2",
+        "frames": 4
+      }
+    ]
+  },
+  "CaveMonsters/Effects/MiniMagicBallV2": {
+    "url": "sprites/CaveMonsters/Effects/MiniMagicBallV2.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      },
+      {
+        "name": "fx2",
+        "frames": 4
+      }
+    ]
+  },
+  "DarkElves/Effects/MiniMagicBall2": {
+    "url": "sprites/DarkElves/Effects/MiniMagicBall2.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      },
+      {
+        "name": "fx2",
+        "frames": 4
+      }
+    ]
+  },
+  "AbyssArmy/Effects/MiniBall1": {
+    "url": "sprites/AbyssArmy/Effects/MiniBall1.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 3,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 3
+      },
+      {
+        "name": "fx2",
+        "frames": 2
+      }
+    ]
+  },
+  "AbyssArmy/Effects/MiniAbyssArmyBall2": {
+    "url": "sprites/AbyssArmy/Effects/MiniAbyssArmyBall2.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 3,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 3
+      },
+      {
+        "name": "fx2",
+        "frames": 2
+      }
+    ]
+  },
+  "Halloween/Effects/MiniEffect2": {
+    "url": "sprites/Halloween/Effects/MiniEffect2.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 5,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      },
+      {
+        "name": "fx2",
+        "frames": 5
+      }
+    ]
+  },
+  "Beastmen/Effects/MiniBall2": {
+    "url": "sprites/Beastmen/Effects/MiniBall2.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 4
+      },
+      {
+        "name": "fx2",
+        "frames": 3
+      }
+    ]
+  },
+  "MythicalCreatures/Effects/MiniFireBall2": {
+    "url": "sprites/MythicalCreatures/Effects/MiniFireBall2.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 6,
+    "rows": [
+      {
+        "name": "fx1",
+        "frames": 6
+      },
+      {
+        "name": "fx2",
+        "frames": 4
+      }
+    ]
   }
 }
