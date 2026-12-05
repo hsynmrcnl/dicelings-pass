@@ -4458,5 +4458,381 @@
         "frames": 7
       }
     ]
+  },
+  "BigMonsters/MiniOrcMutant": {
+    "url": "sprites/BigMonsters/MiniOrcMutant.png",
+    "frameWidth": 48,
+    "frameHeight": 32,
+    "cols": 14,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 8
+      },
+      {
+        "name": "move",
+        "frames": 8
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 9
+      },
+      {
+        "name": "action3",
+        "frames": 14
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 7
+      }
+    ]
+  },
+  "BigMonsters/MiniSkeletonDragon": {
+    "url": "sprites/BigMonsters/MiniSkeletonDragon.png",
+    "frameWidth": 96,
+    "frameHeight": 32,
+    "cols": 14,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 6
+      },
+      {
+        "name": "move",
+        "frames": 8
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 7
+      },
+      {
+        "name": "action3",
+        "frames": 14
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 6
+      }
+    ]
+  },
+  "BigMonsters/MiniDarkLord": {
+    "url": "sprites/BigMonsters/MiniDarkLord.png",
+    "frameWidth": 40,
+    "frameHeight": 32,
+    "cols": 20,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 8
+      },
+      {
+        "name": "move",
+        "frames": 8
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 11
+      },
+      {
+        "name": "action3",
+        "frames": 20
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "BigMonsters/MiniBlackDragon": {
+    "url": "sprites/BigMonsters/MiniBlackDragon.png",
+    "frameWidth": 64,
+    "frameHeight": 32,
+    "cols": 16,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 6
+      },
+      {
+        "name": "move",
+        "frames": 8
+      },
+      {
+        "name": "action1",
+        "frames": 4
+      },
+      {
+        "name": "action2",
+        "frames": 9
+      },
+      {
+        "name": "action3",
+        "frames": 16
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 8
+      }
+    ]
+  },
+  "BigMonsters/MiniHydra": {
+    "url": "sprites/BigMonsters/MiniHydra.png",
+    "frameWidth": 64,
+    "frameHeight": 32,
+    "cols": 11,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 8
+      },
+      {
+        "name": "move",
+        "frames": 8
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 9
+      },
+      {
+        "name": "action3",
+        "frames": 11
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "BigMonsters/MiniYeti": {
+    "url": "sprites/BigMonsters/MiniYeti.png",
+    "frameWidth": 40,
+    "frameHeight": 32,
+    "cols": 17,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 8
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 10
+      },
+      {
+        "name": "action3",
+        "frames": 17
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "BigMonsters/MiniGiantBear": {
+    "url": "sprites/BigMonsters/MiniGiantBear.png",
+    "frameWidth": 40,
+    "frameHeight": 32,
+    "cols": 8,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 8
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 8
+      },
+      {
+        "name": "action3",
+        "frames": 6
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 5
+      }
+    ]
+  },
+  "BigMonsters/MiniPhoenix": {
+    "url": "sprites/BigMonsters/MiniPhoenix.png",
+    "frameWidth": 40,
+    "frameHeight": 32,
+    "cols": 11,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 8
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 9
+      },
+      {
+        "name": "action2",
+        "frames": 11
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 8
+      },
+      {
+        "name": "extra1",
+        "frames": 8
+      }
+    ]
+  },
+  "CaveMonsters/MiniCaveGolem": {
+    "url": "sprites/CaveMonsters/MiniCaveGolem.png",
+    "frameWidth": 48,
+    "frameHeight": 32,
+    "cols": 10,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 3
+      },
+      {
+        "name": "action2",
+        "frames": 10
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 8
+      }
+    ]
+  },
+  "CaveMonsters/MiniCrystalElemental": {
+    "url": "sprites/CaveMonsters/MiniCrystalElemental.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 12,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 6
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 12
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 7
+      }
+    ]
+  },
+  "OrderOfTheFire/MiniFireElemental": {
+    "url": "sprites/OrderOfTheFire/MiniFireElemental.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 9,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 8
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 9
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 6
+      }
+    ]
   }
 }
