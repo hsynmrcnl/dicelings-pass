@@ -5302,5 +5302,49 @@
         "frames": 4
       }
     ]
+  },
+  "CaveMonsters/MiniTorch": {
+    "url": "sprites/CaveMonsters/MiniTorch.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 4,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 4
+      }
+    ]
+  },
+  "Halloween/MiniBat": {
+    "url": "sprites/Halloween/MiniBat.png",
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "cols": 12,
+    "rows": [
+      {
+        "name": "idle",
+        "frames": 5
+      },
+      {
+        "name": "move",
+        "frames": 6
+      },
+      {
+        "name": "action1",
+        "frames": 6
+      },
+      {
+        "name": "action2",
+        "frames": 12
+      },
+      {
+        "name": "hurt",
+        "frames": 2
+      },
+      {
+        "name": "death",
+        "frames": 4
+      }
+    ]
   }
 }
