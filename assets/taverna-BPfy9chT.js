@@ -1,4 +1,4 @@
-import{a as e,n as t}from"./jsxRuntime.module-CDpZolKg.js";import{y as n}from"./lang-CfSTrPYG.js";import{a as r,m as i}from"./relations-Dy5pZQNa.js";import{a,i as o,n as s,r as c,t as l}from"./taverna-DY2QbTga.js";import{t as u}from"./strings-D_jl9E2q.js";var d=`
+import{a as e,n as t}from"./jsxRuntime.module-CDpZolKg.js";import{y as n}from"./lang-CfSTrPYG.js";import{a as r,m as i}from"./relations-GTI2SW9F.js";import{a,i as o,n as s,r as c,t as l}from"./taverna-DXllp9Zo.js";import{t as u}from"./strings-DH7bpWzu.js";var d=`
 .tvl{position:fixed;left:8px;top:8px;z-index:80;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100% - 16px)}
 .tvl button,.tvl label{font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:4px;border:1px solid #4a3a58;
   background:#1a1220d8;color:#fbecd0;cursor:pointer;min-height:32px;box-sizing:border-box;display:flex;gap:6px;align-items:center}
