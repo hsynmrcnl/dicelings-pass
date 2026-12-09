@@ -1,1 +1,0 @@
-import{t as e}from"./savasEkrani-BjdaF7T1.js";var t=async({game:t,ui:n})=>{(await e(t,n,{secici:!0})).yeni()};export{t as mount};
