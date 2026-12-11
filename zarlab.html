@@ -1,0 +1,172 @@
+<!doctype html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script type="module" crossorigin src="./assets/zarlab-BZ0O0IxA.js"></script>
+<link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+<link rel="modulepreload" crossorigin href="./assets/lang-BApLNMi2.js">
+<link rel="modulepreload" crossorigin href="./assets/pixelfont-Bj3FHRtf.js">
+<link rel="modulepreload" crossorigin href="./assets/strings-C3aLH7QM.js">
+<link rel="modulepreload" crossorigin href="./assets/dieRoll-DwzhyZ2g.js">
+<link rel="modulepreload" crossorigin href="./assets/diceBox-CzmNt8p7.js">
+<title>Dicelings Zar Mekaniği</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Inter:wght@400;600&display=swap">
+<style>:root{--wood:#2a1a12;--plank:#3a2618;--well:#1e120b;--edge:#5a3a24;--ivory:#fbecd0;--dim:#dcbf98;--brass:#ffd36a;--good:#5ad65a;--bad:#f07a88;--display:"Jersey 10", ui-monospace, monospace;--body:Inter, system-ui, sans-serif;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}*{box-sizing:border-box}body{background:var(--wood);color:var(--ivory);font:15px/1.5 var(--body)}body:before{content:"";height:env(safe-area-inset-top,0px);z-index:10;background:var(--well);position:fixed;inset:0 0 auto}main{max-width:900px;padding-block:20px 64px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));gap:14px;margin:0 auto;display:grid}h1{font:44px/1 var(--display);color:var(--brass);letter-spacing:.02em;text-wrap:balance;margin:0}h2{font:30px/1 var(--display);color:var(--brass);text-wrap:balance;margin:26px 0 0;scroll-margin-top:64px}h3{font:22px/1 var(--display);color:var(--ivory);margin:6px 0 0}p{color:var(--dim);max-width:70ch;margin:0}nav{top:env(safe-area-inset-top,0px);z-index:5;background:var(--well);border-bottom:2px solid var(--edge);gap:6px;padding:8px 0;display:flex;position:sticky;overflow-x:auto}nav a{color:var(--ivory);border:1px solid var(--edge);white-space:nowrap;padding:3px 9px;font-size:13px;text-decoration:none}nav a:hover,nav a:focus-visible{border-color:var(--brass);outline:none}.ctrl{flex-wrap:wrap;align-items:center;gap:8px;display:flex}.ctrl>span.lbl{color:var(--dim);min-width:64px;font-size:13px}select,button{font:inherit;color:var(--ivory);background:var(--plank);border:2px solid var(--edge);cursor:pointer;padding:5px 10px;font-size:14px}button:hover,select:hover{border-color:var(--brass)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}button[aria-pressed=true]{background:var(--brass);color:var(--wood);border-color:var(--brass)}.sep{background:var(--edge);width:1px;height:24px}.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;display:grid}.side{align-content:start;gap:10px;min-width:0;display:grid}.side header{flex-wrap:wrap;align-items:baseline;gap:10px;display:flex}.side header small{color:var(--dim);font-size:13px}.game canvas{max-width:320px;image-rendering:pixelated;border:2px solid var(--edge);display:block;width:100%!important;height:auto!important}.stats{gap:6px;display:grid}.stat{border-left:4px solid var(--edge);grid-template-columns:64px 1fr;align-items:baseline;gap:10px;padding-left:8px;display:grid}.stat b{font:26px/1 var(--display);font-variant-numeric:tabular-nums}.stat span{color:var(--dim);font-size:13px}.stat.ok{border-color:var(--good)}.stat.ok b{color:var(--good)}.stat.bad{border-color:var(--bad)}.stat.bad b{color:var(--bad)}:root{--col-l:-999px;--col-w:0px;--cards-b:0px;--box-r:-999px;--pick-l:-999px;--pick-t:0px;--tray-l:-999px;--tray-t:0px;--tray-w:0px;--roll-l:-999px;--roll-t:0px;--roll-w:0px;--roll-h:0px}.g-pop{--u:2px;left:var(--col-l);width:var(--col-w);top:calc(var(--cards-b) + var(--u) * 4);z-index:8;gap:calc(var(--u) * 2);padding:calc(var(--u) * 2);border:calc(var(--u) * 4) solid transparent;border-image:url(ui/frame-thin.png) 4 / calc(var(--u) * 4) / 0 round;background:url(ui/wood-dark.png) 0 0 / calc(var(--u) * 128) calc(var(--u) * 80) repeat padding-box;image-rendering:pixelated;box-shadow:0 calc(var(--u) * 2) 0 #00000070;grid-template-columns:1fr 1fr;display:grid;position:fixed}.g-pop :is(.g-who,.g-face){grid-column:1/-1}.g-pop .skin{min-height:28px}.g-who{text-align:center;white-space:nowrap;color:#ffd36a;text-shadow:0 2px #000c;max-width:none;margin:0;font:16px/1.1 "Jersey 10",ui-monospace,monospace}.g-left{color:#ffd36a;text-align:center;background:#1a0e08cc;border:2px solid #c8962e;min-width:1.1em;margin-left:.4em;padding:0 .25em;font-size:.85em;line-height:1.1;display:inline-block}.g-face{text-align:center;white-space:nowrap;text-shadow:0 2px #000c;max-width:none;margin:0;font:18px/1.1 "Jersey 10",ui-monospace,monospace}.g-face.blank{color:#dcbf98;opacity:.7;text-transform:capitalize}.g-match{color:#1a0e08;border:2px solid #1a0e08;margin-left:.4em;padding:0 .35em;font-size:.85em;line-height:1.2;display:inline-block;box-shadow:inset 0 2px #fff6}.g-match.m-cift{background:#ffc95a}.g-match.m-uclu{background:#c49bff}.g-match.m-sira{background:#6cc8f5}.g-count{--u:2px;left:calc(var(--tray-l) + var(--tray-w) / 2);top:var(--tray-t);z-index:7;white-space:nowrap;color:#ffd36a;text-shadow:0 2px #000a;border:calc(var(--u) * 6) solid transparent;border-image:url(ui/plaque.png) 6 fill / calc(var(--u) * 6) / 0 stretch;image-rendering:pixelated;padding:0 .4em;font:17px/1 "Jersey 10",ui-monospace,monospace;position:fixed;transform:translate(-50%,-60%)}.g-useall{left:var(--roll-l);top:var(--roll-t);width:var(--roll-w);height:var(--roll-h);z-index:7;min-height:0;padding:0;font-size:16px;position:fixed}.pop{z-index:8;gap:6px;display:grid;position:fixed}.skin{--u:2px;letter-spacing:.02em;color:#fbecd0;white-space:nowrap;border:0;border-image:url(ui/btn.png) 4 fill / calc(var(--u) * 4) / 0 stretch;min-height:30px;image-rendering:pixelated;box-shadow:0 calc(var(--u) * 1) 0 #00000080;text-shadow:1px 1px #120c0a;cursor:pointer;background:0 0;border-radius:0;padding:0 14px;font:20px/1 "Jersey 10",ui-monospace,monospace}.skin:hover:not(:disabled){filter:brightness(1.12);border-color:#0000}.skin.primary{color:#2a1a12;text-shadow:none;border-image-source:url(ui/btn-pri.png)}.skin:active:not(:disabled):not(.primary){border-image-source:url(ui/btn-down.png)}.skin.primary:active:not(:disabled){box-shadow:none;transform:translateY(1px)}.skin:disabled{opacity:.45;cursor:default}.skin:focus-visible{outline:2px solid var(--brass);outline-offset:2px}button:disabled{opacity:.45;cursor:default}.game.frozen canvas{box-shadow:0 0 0 4px #c8962e,0 0 0 6px #1a0e08,0 0 24px 6px #0006}.note{color:var(--dim);min-height:1.5em;font-size:13px}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--edge);padding:7px 8px}th{color:var(--dim);letter-spacing:.04em;text-transform:uppercase;font-size:12px;font-weight:600}td small{color:var(--dim)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}.sw{vertical-align:-1px;border:1px solid #1a0e08;width:12px;height:12px;margin-right:3px;display:inline-block}.swatches{min-width:90px}.tog{cursor:pointer;white-space:nowrap;align-items:center;gap:6px;font-weight:600;display:inline-flex}.tog input{accent-color:var(--brass);width:16px;height:16px}ol.log{color:var(--dim);gap:3px;margin:0;padding:0;font-size:13px;list-style:none;display:grid}ol.log b{color:var(--ivory);font-weight:600}ol.log .num{width:64px;display:inline-block}.dim{color:var(--dim)}.split{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start;gap:16px;display:grid}#tl{background:var(--well);border:2px solid var(--edge);width:100%;display:block}.legend{color:var(--dim);flex-wrap:wrap;gap:14px;font-size:13px;display:flex}.legend i{vertical-align:-1px;width:12px;height:12px;margin-right:5px;display:inline-block}#gallery{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;display:grid}#gallery figure{background:var(--well);border:2px solid var(--edge);text-align:center;cursor:grab;margin:0;padding:8px 4px 6px}#gallery figure:hover{border-color:var(--brass)}#gallery .cube{width:72px;height:72px;image-rendering:pixelated}#gallery figcaption{font-size:13px;display:grid}#gallery figcaption small{color:var(--dim);font-size:11px}.rules{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;display:grid}.rule{background:var(--well);border-left:4px solid var(--edge);gap:4px;padding:10px 12px;display:grid}.rule.g{border-color:var(--good)}.rule.r{border-color:var(--bad)}.rule p{color:var(--ivory)}.open{background:var(--well);border:2px dashed var(--edge);gap:6px;padding:12px;display:grid}.open li{color:var(--dim)}ul{margin:0;padding-left:20px}@media (width<=640px){.duo,.split{grid-template-columns:minmax(0,1fr)}h1{font-size:34px}.stat{grid-template-columns:52px 1fr}.duo .game canvas{max-width:260px}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
+<main>
+  <h1>Zar mekaniği</h1>
+  <p>Dicelings'te zar ve zar kutusuna dair her şey tek sayfada. Oyunun gerçek zar kutusu kodu iki kez çalışıyor: solda şu anki oyun, sağda düzeltilmiş hal. İkisine aynı zar olayları, sim'in ortak atış kuralıyla ve aynı tohumla gidiyor. Bütün sayılar oyunun kodundan okunuyor.</p>
+  <nav aria-label="Bölümler">
+    <a href="#kutu">Kutu</a><a href="#parlama">Parlamalar</a><a href="#tur">Tur</a><a href="#zarlar">Zar türleri</a><a href="#karar">Zar kararı</a><a href="#es">Eş zar</a><a href="#tetik">Zar tetikleri</a><a href="#etkilesim">Etkileşimler</a><a href="#durum">Durumlar</a><a href="#fizik">Fizik</a><a href="#denetim">Denetim</a><a href="#acik">Açık noktalar</a>
+  </nav>
+
+  <h2 id="kutu">Zar kutusu: önce ve sonra</h2>
+  <p><b>Lab'da çözülüyor (henüz oyunda değil): Hafif zarın sekmesi.</b> Hafif zar bir turda normal zardan bir kez fazla atılır. Sağda zar ilk yüze oturur, sonra her ek yüz için olduğu yerde seker ve havada dönüp o yüze iner; bütün yüzler yeni atıştan önce zarda görünür. Bu yüzden turu sığdırmak için Hafif zar gerekince daha hızlı yuvarlanır (yol aynı). Solda şu anki oyunda ek yüzler tura yetişmiyor.</p>
+  <p>Hafif zarlı takımda solda zar her ek yüzde durduktan sonra yeniden zıplıyor. 0,25× ya da 0,1× hızda solda yavaşlamış zarın sonuç yüzüne dönerken birden hızlandığı (tekleme) görülüyor. Pencere boyu değişince ("Pencereyi oynat") solda duran zarlar birbirinin içine girip öyle kalabiliyor (sıkışma).</p>
+  <div class="ctrl">
+    <span class="lbl">Senaryo</span> <select id="sc" aria-label="Senaryo"></select>
+    <button id="again">Yeni tohum</button>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">Pencere</span> <select id="vw" aria-label="Pencere boyu"></select>
+    <button id="sweep" aria-pressed="false" title="Boylar 0,6 sn arayla döner (duman testindeki boy taraması gibi)">Pencereyi oynat</button>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">Hız</span>
+    <button data-speed="1" aria-pressed="true">1×</button><button data-speed="0.5" aria-pressed="false">0,5×</button><button data-speed="0.25" aria-pressed="false">0,25×</button><button data-speed="0.1" aria-pressed="false">0,1×</button>
+    <span class="sep"></span>
+    <button id="pause">Duraklat</button><button id="step">1 kare ›</button>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">Olay</span>
+    <button id="yanki" title="Zar 2'nin bu turdaki ilk yüzü zar 1'in sayısını atar (yüz rünlüyse Yankı)">Yankı</button>
+    <button id="kavga" title="Zar 3'ün bu turdaki ilk yüzü zar 1'in sayısını atar">Kavga</button>
+    <button id="reroll" title="Sıradaki çalışan yüz kısa süre sonra başka sayıyla yeniden atılır">Yanılgı</button>
+    <button id="fizzle" title="Sıradaki çalışan yüz boşa gider">Boşa gitti</button>
+    <button id="freeze" title="Zar 1, 2,5 sn donar">Zar 1 donsun</button>
+    <button id="daze" title="Zar 2, 2,5 sn sersemler">Zar 2 sersemlesin</button>
+    <button id="kill" title="Zar 3'ün kahramanı ölür">Zar 3 ölsün</button>
+    <button id="forceTrig" title="Sıradaki turda her tetikli zar tetik sayısını atar (tetik senaryosunda)">Tetik zorla</button>
+  </div>
+  <div class="ctrl">
+    <span class="lbl">Karar</span>
+    <label class="tog"><input type="checkbox" id="decide"> Zar kararı (Manuel: Kullan / Yeniden at)</label>
+  </div>
+  <div class="ctrl" id="decCtl" hidden>
+    <button id="rollNow">Zar at</button>
+    <span class="note" id="decHint"></span>
+  </div>
+  <!-- Oyundaki düzenin birebiri (ui/BattleHud.tsx ChoiceUi + styles.css): yerleri kutu yayınlar (--pick-*, --tray-*, --roll-*). -->
+  <button id="useAll" class="skin primary g-useall" hidden>Hepsini kullan</button>
+  <div id="dPop" class="g-pop" hidden><p id="dWho" class="g-who"></p><p id="dFace" class="g-face"></p><button id="dUse" class="skin primary">Kullan</button><button id="dReroll" class="skin">Yeniden at</button></div>
+  <div class="note" id="links"></div>
+  <div class="note" id="round"></div>
+  <div class="duo">
+    <section class="side"><header><h3>Önce</h3><small>şu anki oyun</small></header><div class="game" id="gOld"></div><div class="stats" id="mOld"></div></section>
+    <section class="side"><header><h3>Sonra</h3><small>düzeltilmiş; parlama anahtarları bu kutuda</small></header><div class="game" id="gNew"></div><div class="stats" id="mNew"></div></section>
+  </div>
+  <p class="note">Kısayol: boşluk duraklatır, sağ ok bir kare ilerletir. Sayaçlar senaryo ya da tohum değişince sıfırlanır. "Zar at" ve Oto düğmeleri oyunda ayrı arayüz katmanında, burada yok.</p>
+
+  <h2 id="parlama">Parlamalar: hangi renk, neden</h2>
+  <p>Kutunun altında ve kartlarda yedi tür parlama var. Oyunda şimdilik yalnız etkileşim parlaması açık (Yankı yeşil, Kavga kırmızı; kullanıcı kararı). Ötekileri burada "Sonra" kutusunda açıp deneyebilirsin; sağdaki sayı son 10 sn'de kaç kez çıktığını gösteriyor.</p>
+  <div class="ctrl"><button id="fxCalm">Oyundaki hal (yalnız etkileşim)</button><button id="fxAll">Hepsini aç</button></div>
+  <div class="split">
+    <div class="wrap"><table>
+      <thead><tr><th>Parlama</th><th>Renk</th><th>Neden, nerede, ne kadar</th><th class="num">10 sn</th></tr></thead>
+      <tbody id="glowRows"></tbody>
+    </table></div>
+    <div><h3>Canlı günlük</h3><ol class="log" id="glowLog"></ol></div>
+  </div>
+
+  <h2 id="tur">Bir tur: zarın düşüşü ve yüzlerin çalışması</h2>
+  <p>Sim her 1,2 sn'de bir tur açar; bütün zarlar birlikte atılır, o turun yüzleri sırayla çalışır. Sarı şerit zarın kutuda hareket ettiği süre ("Sonra"), boş daire planlanan yüz, dolu daire çalışan yüz (renk: rün elementi; altın boş yüz, kırmızı boşa gitti; içinde sayı). Beyaz çizgi şu an.</p>
+  <canvas id="tl" aria-label="Tur zaman çizelgesi"></canvas>
+  <div class="legend"><span><i style="background:rgba(255,211,106,.45)"></i>zar hareket ediyor</span><span><i style="border:1px solid var(--dim)"></i>planlanan yüz</span><span><i style="background:var(--brass)"></i>çalışan yüz</span></div>
+
+  <h2 id="zarlar">Zar türleri</h2>
+  <p>Zarın ağırlığı ne sıklıkla atıldığını ve gücünü belirler; turda kaç yüz çalışacağı birikmiş paydan çıkar (tur ÷ aralık).</p>
+  <div class="wrap"><table>
+    <thead><tr><th>Zar</th><th>Aralık</th><th>Tur başına yüz</th><th>Turlara dağılım</th><th>Güç</th></tr></thead>
+    <tbody id="diceRows"></tbody>
+  </table></div>
+  <h3>Galeri</h3>
+  <p>Kutudaki 3B küp çizimiyle; üstüne gelince döner. Oymalı zarların gövdesi ve ışıltısı oymanın renginde.</p>
+  <div id="gallery"></div>
+
+  <h2 id="karar">Zar kararı: Kullan ya da Yeniden at</h2>
+  <p>Tasarım: <span class="num">docs/superpowers/specs/2026-12-01-zar-karari-design.md</span>. Kural sim'de henüz yok (ana oturum yazacak); burada kutu tarafı sahte olaylarla çalışıyor. Yukarıda "Zar kararı" kutusunu işaretle.</p>
+  <div class="rules">
+    <div class="rule"><h3>Akış</h3><p>Manuel kipte "Zar at" (Boşluk). Zarlar durunca oyun donar, kutunun çevresinde pirinç çerçeve çıkar. Bekleyen zarların altında ince halka var.</p></div>
+    <div class="rule"><h3>Zara dokun</h3><p>Zar elde kalkar, pirinç halka alır; yanında "Kullan" ve "Yeniden at" çıkar. Hak bitince "Hak kalmadı" sönük kalır.</p></div>
+    <div class="rule"><h3>Kullan</h3><p>Yüz hemen çalışır, zar soluklaşır. Hafif zarın ek yüzü varsa zar yerinde seker, sıradaki yüzle yine bekler.</p></div>
+    <div class="rule"><h3>Yeniden at</h3><p>Zar yerinde yüksek sıçrar, havada bir tam tur dönüp yeni yüze iner; hak sayacı düşer (taslak: savaş başına 3).</p></div>
+    <div class="rule"><h3>Kısayollar</h3><p>1–6 zar seçer · Boşluk kullan (seçili yoksa hepsini; tur hazırsa atar) · R yeniden at · Enter hepsini kullan · P duraklat.</p></div>
+    <div class="rule"><h3>Oyunda bağlanacak</h3><p>Kutu hazır: <span class="num">setDecision</span>, dokunma (<span class="num">peekAt</span> → <span class="num">onPick</span>), <span class="num">select</span>, <span class="num">dieAnchor</span> (butonların yeri), <span class="num">rerollFace</span>. Butonlar ve sayaç oyunda HUD'da (DOM).</p></div>
+  </div>
+
+  <h2 id="es">Eş zar: Çift, Üçlü, Sıra</h2>
+  <p>Kural ana oturumda, sayılar Denge'de (taslak). Kural oyunun kendisi (sim/matches.ts): kahraman turda yalnız ilk kullandığı yüzle katılır; ilişkisi nötr iki kahraman aynı sayıyı kullanırsa Çift (dostta Yankı, düşmanda Kavga olur), üç kahraman Üçlü, 1-2-3 ya da 4-5-6 Sıra (turda bir kez). Zar kararında Kullan düğmesindeki renkli pul, o yüz kullanılırsa hangi eşleşmenin tamamlanacağını gösterir. Kutuda ilgili zarların altında ödül renginde halka, üstlerinde adı; Çift Üçlü'ye dönünce yerini ona bırakır, aynı türden komşu eşleşmeler birleşir, zar yeniden atılınca halkası biter. Etkileşim parlaması sınıfında sayıldığı için oyunda açık kalır.</p>
+  <div class="legend"><span><i style="background:#ffc95a"></i>Çift</span><span><i style="background:#c49bff"></i>Üçlü</span><span><i style="background:#6cc8f5"></i>Sıra</span></div>
+
+  <h2 id="tetik">Zar tetikleri (taslak)</h2>
+  <p>Tasarım taslağı: <span class="num">docs/superpowers/specs/2026-12-03-zar-tetikleri-design.md</span> (Denge). Eşyada "N atınca: etki" satırı; etki <b>sonraki yeteneğe</b> gider. Kural sim'de henüz yok (ana oturum yazacak, sırası 6–9'dan sonra); burada yalnız kutudaki gösterim, sahte olaylarla. <button id="trigSc">Tetik senaryosu</button> sonra <b>Tetik zorla</b>.</p>
+  <div class="rules">
+    <div class="rule"><h3>Tetik anı</h3><p>Zar tetik sayısına oturunca: zeminde tetik renginde genişleyen çift halka, zarın çevresinde 8 ışınlı kısa patlama (0,65 sn), üstte adı yükselip söner (1,3 sn). Zar havadayken gelmez; zar o yüze oturunca çıkar.</p></div>
+    <div class="rule"><h3>Yük pulu</h3><p>Etki sonraki yeteneğe gittiği için kahraman kartının sağ üstünde tür renginde pul kalır (Kader'de 3). Yeni pul ilk anda beyaz parlar. Kahramanın rünlü yüzü çalışınca bir pul büyüyüp söner. Boş yüz pulu harcamaz.</p></div>
+    <div class="rule"><h3>Zar tekrar</h3><p>Pul bırakmaz: "Zar tekrar!" yazar, zar yerinde seker, havada dönüp yeni sayıya iner (Yanılgı'daki sekme). Yeni sayı da çalışır.</p></div>
+    <div class="rule"><h3>Renkler</h3><p><span class="legend"><span><i style="background:#ff6a2a"></i>Kesin kritik</span> <span><i style="background:#f0e040"></i>Yeniden tetik</span> <span><i style="background:#ece0c6"></i>Zar tekrar</span> <span><i style="background:#ff9440"></i>Kader Kıvılcımı (efsanevi)</span></span></p><small class="dim">Kritik ateş, yeniden tetik yıldırım, zar tekrar nötr, Kader efsanevi nadirlik rengi (kutsal altın Çift'le karışırdı; palette.json). Etkileşim parlaması sınıfında: hep açık.</small></div>
+  </div>
+  <div class="split">
+    <div class="wrap"><table><thead><tr><th>Zar</th><th>N</th><th>Tetik</th><th>Kalan yük (kural)</th><th>Kartla</th></tr></thead><tbody id="trigState"></tbody></table></div>
+    <div><h3>Son tetikler</h3><ul id="trigLog" class="log"></ul></div>
+  </div>
+  <p class="note" id="trigStat"></p>
+  <p class="dim">"Kartla" sütunu kutunun karttaki pullarını kuralın yüküyle karşılaştırır (farklıysa kırmızı). Sim yüzü zar oturmadan çalıştırır; o arada gelen harcama, tetik zarda görünene dek bekletilir ("zar oturuyor").</p>
+
+  <h2 id="etkilesim">Etkileşimler</h2>
+  <div class="rules">
+    <div class="rule g"><h3>Yankı</h3><p id="ruleYanki"></p><small class="dim">Kutuda: atan zarın altında yeşil nabızlı halka (1,4 sn), kartın üstünde yeşil şerit.</small></div>
+    <div class="rule r"><h3>Kavga</h3><p id="ruleKavga"></p><small class="dim">Kutuda: kırmızı halka, sonuç görünürken kalır; kartın üstünde kırmızı şerit.</small></div>
+    <div class="rule"><h3>Kıyas penceresi</h3><p id="ruleCompare"></p><small class="dim">Lab'da ilişkiler sabit: zar 1–2 dost, zar 1–3 düşman.</small></div>
+    <div class="rule"><h3>Yanılgı</h3><p id="ruleYanilgi"></p></div>
+  </div>
+
+  <h2 id="durum">Durumlar</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>Durum</th><th>Sim'de</th><th>Kutuda</th></tr></thead>
+    <tbody>
+      <tr><td>Donma</td><td>Zarın sırası ve payı durur, o sürede yüz çalışmaz.</td><td>Zar düz durur, maviye boyanır, üstünde buz kristali.</td></tr>
+      <tr><td>Sersem</td><td>Donma gibi durur.</td><td>Zar düz durur, üstünde dönen üç sarı yıldız.</td></tr>
+      <tr><td>Ölüm</td><td>Kahramanın zarı artık atılmaz.</td><td>Zar griye döner, yarı saydam; yüzleri oyuk. Kartı solar.</td></tr>
+      <tr><td>Boş yüz</td><td>Rünsüz yüz gelir, yetenek çalışmaz.</td><td>Altın halka (bkz. parlamalar); kartta kutucuk parlar.</td></tr>
+      <tr><td>Boşa gitti</td><td>Yüz çalışır ama sonuç yok.</td><td>Sonuç yüzünde kırmızı çarpı; altın halka.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="fizik">Fizik ve zamanlama</h2>
+  <p>Atış: zar ön duvarın dibinden havadan arkaya atılır, kaymadan yuvarlanır, duvarlara ve öbür zarlara çarpar, yavaşlayınca sonuç yüzü üstte düz yatar. Atış anında yol önceden hesaplanır ve zarın havadaki ilk duruşu, kendi yuvarlanışıyla sonuç yüzünde duracak biçimde seçilir. Zarın üstündeki sayılar hiç değişmez.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>Ayar</th><th>Değer</th><th>Ne yapar</th></tr></thead>
+    <tbody id="physRows"></tbody>
+  </table></div>
+
+  <h2 id="denetim">Denetim sayaçları</h2>
+  <p>Oyunda tuval bu sayaçları yazar, duman testi her savaş sonunda okur.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>Sayaç</th><th>Ne sayar</th><th>Hedef</th></tr></thead>
+    <tbody>
+      <tr><td class="num">data-die-drift</td><td>Oturmuş zarın sonraki karelerde yer ya da üst yüz değiştirmesi</td><td>0</td></tr>
+      <tr><td class="num">data-die-jump</td><td>Tek karede hızın açıklayamayacağı yer ya da yüz sıçraması</td><td>0</td></tr>
+      <tr><td class="num">data-die-overlap</td><td>Yerdeki iki zarın 3 px'ten çok iç içe geçtiği kare</td><td>savaş başına ≤ 8</td></tr>
+      <tr><td class="num">data-die-moving</td><td>Zarların hareketli geçen kare payı (%)</td><td>bilgi</td></tr>
+      <tr><td class="num">data-tumbling</td><td>Şu an yuvarlanan zar sayısı</td><td>bilgi</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="acik">Açık noktalar (karar bekleyen)</h2>
+  <div class="open"><ul>
+    <li><b>Aynı turdaki ek yüzler (lab'da).</b> Hafif zar bir turda 2–3 yüz atar: zar ilk yüze oturur, her ek yüz için yerinde seker. Sim yüzü zarın sekmesinden önce çalıştırabilir (tur çizelgesinde görünür); zarda görünen sıra sim'in sırasıyla aynı.</li>
+    <li><b>Yüz çalışma anı ile zarın duruşu.</b> İlk yüz atıştan 0,3 sn sonra çalışır, zar yeni hızla ~1,05 sn'de durur, tur 1,2 sn (tur çizelgesinde görünür). Turun uzaması kural/denge işidir.</li>
+    <li><b>Parlamalar.</b> Oyunda şimdilik yalnız etkileşim parlaması var; ötekiler (yüz halkası, oyma ışıltısı, duvar, kart çerçevesi) kapalı, sonra yeniden bakılacak.</li>
+  </ul></div>
+</main>

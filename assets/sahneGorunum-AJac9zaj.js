@@ -1,0 +1,1 @@
+var e={yeni:!0};export{e as t};
