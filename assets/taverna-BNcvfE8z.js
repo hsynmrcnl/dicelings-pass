@@ -1,4 +1,4 @@
-import{f as e,l as t}from"./jsxRuntime.module-DQZgU0Ib.js";import{C as n}from"./lang-BApLNMi2.js";import{i as r}from"./races-C7YDuVq-.js";import{o as i,r as a}from"./relations-GExqynZD.js";import{n as o}from"./parti-BO4ujfUw.js";import{i as s,n as c,r as l,t as u,w as d}from"./taverna-C5bhQgPb.js";import{t as f}from"./strings-DHsHG8lE.js";var p=`
+import{f as e,l as t}from"./jsxRuntime.module-DQZgU0Ib.js";import{C as n}from"./lang-BApLNMi2.js";import{i as r}from"./races-C7YDuVq-.js";import{o as i,r as a}from"./relations-GExqynZD.js";import{n as o}from"./parti-BUfaY4gH.js";import{i as s,n as c,r as l,t as u,w as d}from"./taverna-Ds9MZ9-X.js";import{t as f}from"./strings-DDW9YGtK.js";var p=`
 .tvl{position:fixed;left:8px;top:8px;z-index:80;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100% - 16px)}
 .tvl select{font:inherit;background:#2c2036;color:#fbecd0;border:1px solid #4a3a58}
 .tvl button,.tvl label{font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:4px;border:1px solid #4a3a58;
