@@ -1,8 +1,20 @@
 # dicelings-pass
 
-Dicelings — **ara hedef 1**: Goblin bölgesinde 5 savaşlık kısa dizi (Savaş, Savaş, Elit, Savaş, Boss), gerçek MiniFolks sprite'larıyla.
+Dicelings'in oynanabilir derlemesi. Oyun yeni bir yöne geçti: **Zindan Efendisi**. Oyuncu zindanın efendisidir:
+kapıya gelen kahraman partilerini tavernada (Tezgâh) okur, Öldür ya da Geçir der; Öldür'de parti odalara girer ve
+efendi, kahramanların zarlarına kendi efendi zarlarıyla müdahale eder (İt, Ters Çevir…). Aynı sayıyı atan ırklar
+Yankı ya da Kavga yapar. Bir koşu 5 kattır; Kemik, Zindanın Kalbi ağacına gider.
 
-- **Oyna:** GitHub Pages adresi (bu reponun kökündeki `index.html`).
-- **Nasıl:** 3 ırk seç. Her karakter bir zardır: zarın 6 yüzü eşya yuvası, yanında silahı var. Rünleri eşyaların soketlerine tak, eşyaları kuşan, takımı diz, savaşı izle; düşen altını imleçle topla. Savaştan sonra 3 ganimetten birini seç.
-- **Kaynak:** Gizli D-celings reposundaki `game/` projesinin derlemesi (`npm run build` → `dist/`). Buradaki dosyaları elle değiştirme; kaynakta değiştirip yeniden derle.
-- Sprite'lar: MiniFolks (lisanslı). Yazı tipi: Jersey 10 (SIL OFL).
+- **Zindan Efendisi (geliştirmede):** `zindan.html` lab listesini açar. Başlıcaları:
+  - `zindan.html?lab=kosu`: 5 katlık koşu (Tezgâh, odalarda savaş, ganimet, kat ödülü, Hazırlık, koşu sonu, Kalp).
+  - `?lab=tezgah` (Göz ve değer biçme), `?lab=savas` (tek karşılaşma), `?lab=taverna`, `?lab=kalpagaci`,
+    `?lab=zarSavas`, `?lab=denge`.
+  - Dil: `&lang=tr` ya da `&lang=en` (varsayılan İngilizce).
+- **Eski Dicelings:** kök `index.html`, oyuncunun kahraman takımını yönettiği önceki sürüm. 6 Aralık 2026'daki son hali
+  `arsiv/2026-12-06/`. Eski sürümde yeni iş açılmıyor.
+- **Karşılaştırma sayfaları:** `karsilastir/` (zar kutusu sürümleri).
+- **Kaynak:** Gizli D-celings reposundaki `game/` projesinin derlemesi (`npm run build` → `dist/`). Buradaki dosyaları
+  elle değiştirme; kaynakta değiştirip yeniden derle. Her yayında derleme dosyaları yenilenir; bu README, `arsiv/` ve
+  `karsilastir/` kalır.
+- Sprite'lar: MiniFolks (lisanslı). Yazı tipi: Jersey 10 (SIL OFL). Zindanın Kalbi görseli yapay zekâ üretimi
+  (`ze-kalp/KAYNAK.md`).
