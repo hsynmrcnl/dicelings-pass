@@ -1,0 +1,31 @@
+import{f as e,l as t}from"./jsxRuntime.module-DQZgU0Ib.js";import{C as n}from"./lang-BApLNMi2.js";import{a as r,c as i,g as a}from"./relations-CzaPr5C9.js";import{n as o}from"./parti-BTIXEWcY.js";import{C as s,i as c,n as l,r as u,t as d,x as f}from"./taverna-Cs7g2Mvy.js";import{t as p}from"./strings-DmSf-zRl.js";import{g as m,m as h}from"./battle-C182jYxH.js";var g=[.5,.3,0,0,0,0,0];function _(e){let t=2166136261;for(let n=0;n<e.length;n++)t^=e.charCodeAt(n),t=Math.imul(t,16777619);return(t>>>0)/4294967296}var v=e=>e<40?1:e<150?5:10;function y(e,t,n){if(t<=0||e<=0)return{alt:e,ust:e};let r=.4+.6*_(`${n}:alt`),i=.4+.6*_(`${n}:ust`),a=v(e);return{alt:Math.max(0,Math.floor(e*(1-t*r)/a)*a),ust:Math.ceil(e*(1+t*i)/a)*a}}var b=e=>({alt:e.reduce((e,t)=>e+t.alt,0),ust:e.reduce((e,t)=>e+t.ust,0)});function x(e,t){let n=g[t]??0,r=e.map(e=>{let t=m(e),r=t.map(e=>y(h(e),n,e.id)),i=y(f([e])-t.reduce((e,t)=>e+h(t),0),n,`${e.id}:yetenek`);return{esya:r,yetenek:i,toplam:b([...r,i])}});return{kahramanlar:r,toplam:b(r.map(e=>e.toplam))}}var S=`
+.tvl{position:fixed;left:8px;top:8px;z-index:80;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100% - 16px)}
+.tvl select{font:inherit;background:#2c2036;color:#fbecd0;border:1px solid #4a3a58}
+.tvl button,.tvl label{font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:4px;border:1px solid #4a3a58;
+  background:#1a1220d8;color:#fbecd0;cursor:pointer;min-height:32px;box-sizing:border-box;display:flex;gap:6px;align-items:center}
+.tvl small{font:12px system-ui,sans-serif;color:#dcbf98;background:#1a1220b0;padding:4px 8px;border-radius:4px}
+.tvo{position:fixed;left:8px;right:8px;top:52px;z-index:80;max-height:calc(100% - 60px);overflow:auto;
+  font:13px/1.35 system-ui,sans-serif;color:#fbecd0;background:#1a1220e8;border:1px solid #6b4a58;border-radius:6px}
+.tvo summary{cursor:pointer;padding:8px 10px;font-weight:700;color:#ffd36a;min-height:20px}
+.tvo .ic{padding:0 10px 8px}
+.tvo .liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 14px}
+.tvo:not([open]){right:auto}
+.tvo p{margin:0 0 6px;color:#dcbf98;font-size:12px}
+.tvo label{display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:start;padding:4px 0;cursor:pointer;min-height:32px}
+.tvo label small{grid-column:2;color:#b8a488;font-size:12px}
+.tvo input{width:16px;height:16px;margin:2px 0 0;accent-color:#ffd36a}
+.tvo .ust{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.tvo .ust p{margin:0;flex:1 1 260px}
+.tvo button{font:600 12px system-ui,sans-serif;padding:6px 8px;border-radius:4px;border:1px solid #4a3a58;background:#2c2036;color:#fbecd0;cursor:pointer;min-height:32px}
+.tvo button:hover,.tvl button:hover{border-color:#ffd36a}
+/* Telefon: Tezgâh'ın rozetleri ekranın üstünde durur (ui/Tezgah.tsx); lab düğmeleri onları kapatmasın diye sol üstteki
+   ☰ düğmesinin arkasına toplanır (koşudaki lab listesi düğmesiyle aynı yer, 36 px). */
+.tvl-ac{display:none}
+@media (max-width:600px),(max-height:520px){
+  .tvl-ac{display:flex;align-items:center;justify-content:center;position:fixed;left:8px;top:8px;z-index:82;width:36px;height:36px;padding:0;
+    font:20px/1 system-ui,sans-serif;border-radius:4px;border:1px solid #4a3a58;background:#1a1220e8;color:#fbecd0;cursor:pointer}
+  .tvl{left:4px;top:48px;z-index:81;gap:4px;max-width:calc(100% - 8px);padding:6px;background:#1a1220f2;border:1px solid #4a3a58;border-radius:6px;flex-direction:column;align-items:stretch}
+  .tvl.kapali{display:none}
+  .tvl small{display:none}
+}
+`,C=e=>w(e);async function w({game:f,ui:m},h={}){let g=p.taverna,_=Object.keys(d),v={...d},y=document.createElement(`style`);y.textContent=S,document.head.append(y);let b=0,C=()=>{},w=await l(f,{onSec:e=>{b=e,C()},ozellik:v}),T=1,E=0,D=h.deneme?n(`panel`)===`1`:n(`panel`)!==`0`,O=n(`goz`),k=O===null?NaN:Number(O),A=Number.isInteger(k)&&k>=0&&k<=6?k:a.BASLANGIC_GOZ,j=e=>r[(e-1)%r.length],M=n(`sarraf`)!==`0`,N=new Map,P=e=>(N.has(e)||N.set(e,o(4100+e,(e-1)%a.KOSU_KAT+1)),N.get(e)),F=e=>M?P(e).heroes:j(e).heroes,I=h.deneme?`karisik`:`karsilasma`,L=e=>e===`karsilasma`?j(T).monsters:e===`karisik`?[`slimeMonster`,`ghost`,`skeleton`,`zombie`,`lion`,`eagle`].map(e=>i.find(t=>t.gorunum===e)).filter(Boolean):i.filter(t=>t.irk===e),R=()=>w.hizmetkarlar(L(I)),z=document.createElement(`div`),B=document.createElement(`div`),V=document.createElement(`div`),H=!0,U=!1;m.append(z,B,V),z.style.setProperty(`--zt-alt`,`0px`);let W=()=>{T++,b=0,w.parti(F(T)).then(()=>{I===`karsilasma`&&R()}),C()},G=!1,K=e=>{G||(G=!0,e===`gecir`&&(E+=10),w.ayril(e).then(()=>{G=!1,W()}))};C=()=>{let n=j(T),r=F(T);w.vurgula(D?b:null);let i=s(r,A,n,M?P(T).koken:void 0);if(w.cizgiler(i.cizgiler??null),w.koken(i.koken),w.kahin(i.kahin??null),w.kat(T),t(D?e(u,{okuma:i,kat:T,altin:E,secili:b,onSec:e=>{b=e,C()},onGoz:e=>{A=e,C()},onOldur:()=>K(`oldur`),onGecir:()=>K(`gecir`),...M?{deger:x(r,A)}:{}}):null,z),t(e(`div`,null,e(`button`,{class:`tvl-ac`,"aria-label":`Lab`,"aria-expanded":U,onClick:()=>{U=!U,C()}},`☰`),e(`div`,{class:`tvl${U?``:` kapali`}`},e(`label`,null,e(`input`,{type:`checkbox`,checked:D,onChange:()=>{D=!D,w.setBant(D?null:c),C()}}),g.panel),e(`label`,null,e(`input`,{type:`checkbox`,id:`tvl-sarraf`,checked:M,onChange:()=>{M=!M,b=0,w.parti(F(T)),C()}}),g.sarraf),e(`button`,{onClick:W},g.sonraki),e(`button`,{onClick:()=>void w.temizle()},g.kaldir),e(`button`,{onClick:()=>w.serefe()},g.serefe),e(`label`,null,g.kadro,e(`select`,{value:I,onChange:e=>{I=e.target.value,R(),C()}},Object.keys(g.kadroSecenek).map(t=>e(`option`,{value:t},g.kadroSecenek[t])))),e(`small`,null,g.not))),B),h.deneme){let n=g.deneme,r=e=>{for(let t of _)v[t]=e;w.ozellikler(v),C()};t(e(`details`,{class:`tvo`,open:H,onToggle:e=>{H=e.target.open}},e(`summary`,null,`${n.baslik} (${_.filter(e=>v[e]).length}/${_.length})`),e(`div`,{class:`ic`},e(`div`,{class:`ust`},e(`p`,null,n.aciklama),e(`button`,{onClick:()=>r(!0)},n.hepsi),e(`button`,{onClick:()=>r(!1)},n.hicbiri)),e(`div`,{class:`liste`},_.map(t=>e(`label`,{key:t},e(`input`,{type:`checkbox`,id:`tvo-${t}`,checked:v[t],onChange:()=>{v[t]=!v[t],w.ozellikler({[t]:v[t]}),C()}}),e(`span`,null,n[t]),e(`small`,null,n[`${t}Not`])))))),V)}},D||w.setBant(c),C(),window.__taverna=w,R(),w.parti(F(T))}export{w as kurTavernaLab,C as mount};
