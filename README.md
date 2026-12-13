@@ -6,7 +6,7 @@ efendi, kahramanların zarlarına kendi efendi zarlarıyla müdahale eder (İt, 
 Yankı ya da Kavga yapar. Bir koşu 5 kattır; Kemik, Zindanın Kalbi ağacına gider.
 
 - **Zindan Efendisi (geliştirmede):** `zindan.html` lab listesini açar. Başlıcaları:
-  - `zindan.html?lab=kosu`: 5 katlık koşu (Tezgâh, odalarda savaş, ganimet, kat ödülü, Hazırlık, koşu sonu, Kalp).
+  - `zindan.html?lab=kosu`: oyunun kendisi. Başlık ekranıyla açılır (Devam et / Yeni koşu); yeni koşu kısa girişle ve boş zindanla (kurulum) başlar, her ekranın ilk açılışında bir ipucu kartı çıkar. Sonra 5 katlık koşu (Tezgâh, odalarda savaş, ganimet, kat ödülü, Hazırlık, koşu sonu, Kalp). `&yeni=1` açılışı atlar (geliştirme).
   - `?lab=tezgah` (Göz ve değer biçme), `?lab=savas` (tek karşılaşma), `?lab=taverna`, `?lab=kalpagaci`,
     `?lab=zarSavas`, `?lab=denge`.
   - Dil: `&lang=tr` ya da `&lang=en` (varsayılan İngilizce).
