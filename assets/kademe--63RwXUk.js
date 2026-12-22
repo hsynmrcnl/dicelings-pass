@@ -1,0 +1,1 @@
+var e=[`ahsap`,`tas`,`demir`,`kemik`,`obsidyen`];function t(t){return e[Math.floor((Math.max(1,Math.floor(t))-1)/5)%e.length]}var n={ahsap:`#7a4a2c`,tas:`#6c7078`,demir:`#7f93a6`,kemik:`#b5a684`,obsidyen:`#6b4f9c`};export{t as n,n as t};
