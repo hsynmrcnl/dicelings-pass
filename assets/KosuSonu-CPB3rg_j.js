@@ -54,7 +54,7 @@ import{C as e,S as t,h as n,m as r,t as i,u as a}from"./lang-fGi0YUTM.js";import
 .zh-oda.kilitli{cursor:default}
 .zh-oda.kilitli .zh-bos{color:var(--ze-soluk)}
 .zh-sira{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:0 calc(var(--zu)*3);max-width:100%}
-.zh-bos{position:relative;z-index:2;align-self:center;max-width:calc(var(--p)*330);padding:0 calc(var(--p)*8);text-align:center;color:var(--ze-acik);text-shadow:0 0 calc(var(--p)*6) #060409,0 1px 0 #060409}
+.zh-bos{position:relative;z-index:2;align-self:center;max-width:calc(var(--p)*360);padding:calc(var(--p)*12) calc(var(--p)*24);text-align:center;color:var(--ze-acik);background:radial-gradient(closest-side,#060409d8 60%,#06040900);text-shadow:0 0 calc(var(--p)*6) #060409,0 1px 0 #060409}
 .zk .zh-fig{all:unset;--zu:var(--zf,var(--ze-s));position:relative;display:inline-flex;align-items:flex-end;justify-content:center;min-width:calc(var(--zu)*17);min-height:calc(var(--zu)*20);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 /* Figürler odaya sığan en büyük tam katta (--zf, figurKati); arka sıranın payı arka planla aynı pikselde. */
 .zh-fig:nth-child(even){margin-bottom:calc(var(--ze-s)*6)}
