@@ -1,4 +1,4 @@
-import{f as e,l as t}from"./jsxRuntime.module-DQZgU0Ib.js";import{E as n}from"./lang-fGi0YUTM.js";import{i as r}from"./races-DLmdj4Vw.js";import{o as i,r as a}from"./relations-CVHHCPSs.js";import{L as o,a as s,i as c,j as l,k as u,n as d,r as f,t as p}from"./taverna-ZBRD_Idl.js";import{t as m}from"./strings-D6QrtdW_.js";var h=`
+import{f as e,l as t}from"./jsxRuntime.module-DQZgU0Ib.js";import{E as n}from"./lang-fGi0YUTM.js";import{i as r}from"./races-DLmdj4Vw.js";import{o as i,r as a}from"./relations-CVHHCPSs.js";import{L as o,a as s,i as c,j as l,k as u,n as d,r as f,t as p}from"./taverna-G9dREWKy.js";import{t as m}from"./strings-RfhbTL3q.js";var h=`
 .tvl{position:fixed;left:8px;top:8px;z-index:80;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100% - 16px)}
 .tvl select{font:inherit;background:#2c2036;color:#fbecd0;border:1px solid #4a3a58}
 .tvl button,.tvl label{font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:4px;border:1px solid #4a3a58;
